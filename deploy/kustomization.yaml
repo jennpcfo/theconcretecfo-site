@@ -1,0 +1,10 @@
+# Argo CD deploys this folder. The pipeline (jennpcfo/ci) rewrites newTag after every merge to
+# main, so the cluster always runs a named commit, never "latest". The placeholder below is
+# replaced by the first merge.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- deployment.yaml
+images:
+- name: ghcr.io/jennpcfo/theconcretecfo-site
+  newTag: "not-yet-published"
