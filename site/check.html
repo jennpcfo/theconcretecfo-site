@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Out of Bed Cost</title>
+<meta name="description" content="Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.">
+<link rel="canonical" href="https://theconcretecfo.com/check">
+<meta name="theme-color" content="#0b1f4b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Concrete CFO">
+<meta property="og:title" content="What does it cost you just to get out of bed?">
+<meta property="og:description" content="Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.">
+<meta property="og:url" content="https://theconcretecfo.com/check">
+<meta property="og:image" content="https://theconcretecfo.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Concrete CFO: What does it cost you just to get out of bed?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What does it cost you just to get out of bed?">
+<meta name="twitter:description" content="Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.">
+<meta name="twitter:image" content="https://theconcretecfo.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+/* VOICE: plain, warm, direct — a friend who knows money, never a lecture.
+   IDEA: a time clock. Every working day starts with a cost before the first yard is poured.
+   PICTURE: one question at a time, big tap targets; results open on a large "real pay per hour" figure and a pay stub.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the result. Red Hat Display + Red Hat Text.
+   LAYOUT: one calm column, max 600px, progress bar in the top band; stacks the same on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5a80,#a9b4d0);
+ --line:light-dark(#dbe1ee,#22305a);--panel:light-dark(#f3f5fa,#0f1d44);--navy:#0b1f4b;--mag:#e0115f;
+ --mag-soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0a7a4b,#4fd69a);--warn:light-dark(#a15c00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big b,.brand{font-family:"Red Hat Display",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
+.top .in{max-width:600px;margin:auto;display:flex;align-items:center;gap:16px}
+.brand{font-weight:900;font-size:18px;white-space:nowrap}
+.prog{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+main{max-width:600px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+.step{color:var(--soft);font-size:14px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:36px 0 12px}
+.sub{color:var(--soft);margin:0 0 24px}
+.choices{display:grid;gap:10px;margin:8px 0 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+.ch{min-height:56px;text-align:left;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:500}
+.ch:hover{border-color:var(--soft)}.ch.sel{border-color:var(--mag);background:var(--mag-soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+label.f{display:block;font-weight:500;margin:18px 0 6px}
+.box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.box:focus-within{border-color:var(--mag)}
+.box span{color:var(--soft);font-weight:700}
+.box input{flex:1;border:0;background:none;color:var(--ink);font:500 20px "Red Hat Text",sans-serif;padding:14px 8px;outline:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.cost{border:2px solid var(--line);border-radius:12px;padding:4px 14px;margin:8px 0}
+.cost.on{border-color:var(--mag)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-weight:500}
+.chk input{width:22px;height:22px;accent-color:var(--mag);flex:none}
+.amt{display:flex;gap:8px;align-items:center;padding:0 0 12px 34px;flex-wrap:wrap}
+.amt .box{flex:1;min-width:140px}.amt .box input{font-size:18px;padding:10px 6px}
+.per{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.per button{border:0;background:none;padding:10px 14px;min-height:44px;font-size:15px}
+.per button.sel{background:var(--navy);color:#fff}
+.slide{display:flex;align-items:center;gap:18px;margin:20px 0}
+.slide output{font:700 40px "Red Hat Display",sans-serif;color:var(--mag);min-width:3.2ch}
+.slide input{flex:1;accent-color:var(--mag);height:44px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.go,.ghost{min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
+.go{background:var(--mag);color:#fff;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
+.ghost{background:none;border:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.big{background:var(--panel);border-radius:16px;padding:18px 20px}
+.big.main{background:var(--navy);color:#fff}
+.big .lbl{display:block;font-size:14px;opacity:.8}
+.big b{display:block;font-size:clamp(36px,9vw,56px);line-height:1.05;margin:4px 0}
+.big.main b{color:#ff4d8d}
+.verdict{display:inline-block;font:700 15px "Red Hat Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
+.v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:light-dark(#fff3dd,#3a2a08);color:var(--warn)}
+.v-real{background:light-dark(#e2f6ec,#0b3324);color:var(--ok)}
+table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px solid var(--ink)}
+.stub td{padding:10px 4px;border-bottom:1px dashed var(--line)}
+.stub td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stub tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.stub tr.keep td{font-weight:700;color:var(--mag);font-size:18px}
+.bars{display:grid;gap:14px}
+.bar .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.bar .row b{white-space:nowrap}
+.track{height:14px;background:var(--panel);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px;background:var(--soft)}
+.track i.should{background:var(--mag)}
+.split{background:var(--panel);border-radius:16px;padding:18px 20px}
+.sbar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--line)}
+.sbar i.pay,.dot.pay{background:var(--navy)}.sbar i.pro,.dot.pro{background:var(--mag)}
+:root[data-theme=dark] .sbar i.pay,:root[data-theme=dark] .dot.pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar i.pay,:root:not([data-theme=light]) .dot.pay{background:#8fa3d9}}
+.skeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;line-height:1.4}
+.skeys b{font:700 22px "Red Hat Display",sans-serif}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.plist{margin-top:14px;display:grid;gap:2px}
+.pi{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.35}
+.pi b{white-space:nowrap;font-variant-numeric:tabular-nums}.pi .dot{margin-top:5px}
+.pi.tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}.pi.tot b{color:var(--mag);font-size:20px}
+.c-fixed{background:#f5a623}.c-mat{background:#7d8bb3}.c-help{background:#5fa8d3}.c-drive{background:#9b7ede}.c-fees{background:#b8c0d6}
+.c-pay{background:var(--navy)}.c-profit{background:var(--mag)}
+:root[data-theme=dark] .c-pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c-pay{background:#8fa3d9}}
+.mlist{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.mhead{font-size:13px;color:var(--soft);font-weight:500;padding-bottom:6px}
+.mrow{margin-bottom:8px}.mrow .box input{font-size:17px;padding:10px 4px}
+.mname{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 17px "Red Hat Text",sans-serif;padding:12px;width:100%}
+.mname:focus{border-color:var(--mag);outline:0}
+.mx{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--soft);border-radius:10px}.mx:hover{background:var(--panel)}.mx:disabled{opacity:.25}
+.madd{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
+.mtot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}.mtot b{color:var(--mag);font-size:20px}
+.cta{margin-top:36px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
+.cta h2{margin:0 0 8px;color:#fff}.cta p{margin:0 0 16px}.cta .small{color:#c9d2ea;margin:10px 0 0}
+.cta a.go{display:inline-flex;align-items:center;text-decoration:none;margin-left:0}
+.jt{width:100%;border-collapse:collapse;font-size:16px}
+.jt th{text-align:right;font-size:13px;font-weight:500;color:var(--soft);padding:0 6px 8px;line-height:1.25;vertical-align:bottom}
+.jt th:first-child,.jt td:first-child{text-align:left}
+.jt td{text-align:right;padding:10px 6px;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.jt td:first-child{font-weight:500;white-space:normal}
+.jt td.tot{color:var(--mag)}
+.jt tr.mine td{border-top:2px solid var(--ink);vertical-align:bottom}
+.box.jd{max-width:130px;margin-top:4px}.box.jd input{font-size:17px;padding:8px 4px;min-height:40px}
+.before{margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.45}
+.before b{color:#ffb547}
+@media(max-width:480px){.jt{font-size:14px}.jt td,.jt th{padding-inline:3px}}
+.note{background:var(--panel);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note p{margin:6px 0}
+.note.warn{background:light-dark(#fff3dd,#3a2a08);border-left:4px solid var(--warn)}
+ul.les{padding-left:20px}ul.les li{margin:8px 0}
+.small{font-size:13px;color:var(--soft)}
+.welcome .go{margin-left:0}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.amt{padding-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="brand">The Concrete CFO</div><div class="prog" aria-hidden="true"><i id="bar"></i></div></div></header>
+<main id="app"><h1>Loading…</h1></main>
+<script src="/config.js"></script>
+<script src="/t.js"></script>
+<script>
+{
+/* ===== SETTINGS ===== */
+const BOOK_URL = 'https://calendar.app.google/cr1Dg2MzEfuiEjfXA';   // TODO: booking link for the free Profit Check call
+
+/* ===== ASSUMPTIONS (review before launch) ===== */
+const A = {
+  weeksPerMonth: 4.33,
+  defaults: {rain: 20, holidays: 7, office: 10},   // PLACEHOLDER starting guesses shown to the user; they can change them
+};
+/* Bills that keep coming, busy or not. All treated as fixed overhead. */
+const COSTS = [
+  {k:'truck',n:'Truck payments',g:1},
+  {k:'equip',n:'Equipment payments or rental you keep year-round',g:1},
+  {k:'tools',n:'Small tools and replacements',g:1},
+  {k:'yard',n:'Shop, yard or office rent',g:1},
+  {k:'util',n:'Utilities (shop, office)',g:1},
+  {k:'phone',n:'Cell phones',g:1},
+  {k:'software',n:'Software (estimating, QuickBooks)',g:1},
+  {k:'ins',n:'General liability insurance',g:2},
+  {k:'wc',n:'Workers’ comp',g:2},
+  {k:'auto',n:'Commercial auto insurance',g:2},
+  {k:'mkt',n:'Marketing (website, ads, yard signs)',g:2},
+  {k:'lic',n:'Licenses, permits and bonds',g:2},
+  {k:'books',n:'Bookkeeping or tax prep',g:2},
+  {k:'other',n:'Other bills that keep coming',g:2},
+];
+
+/* ===== STATE ===== */
+const blank = () => ({costs:{}, months:'', dpw:'', rain:A.defaults.rain, holidays:A.defaults.holidays, office:A.defaults.office,
+  crews:'', payHow:'', pay:null, payPer:'yr', jobDays:3, name:'', email:'', phone:'', biz:''});
+let s = blank(), i = -1;
+try{ const sv = JSON.parse(localStorage.getItem('gob')||'null'); if(sv){ s = Object.assign(blank(), sv.s); i = sv.i; } }catch(e){}
+const save = () => { try{ localStorage.setItem('gob', JSON.stringify({s,i})); }catch(e){} };
+const cost = k => (s.costs[k] ||= {on:false,amt:null,per:'mo'});
+const monthly = v => (+v.amt||0) / (v.per==='yr' ? 12 : 1);
+
+/* ===== HELPERS ===== */
+const esc = t => String(t??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n<0?'−$':'$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+const val = k => s[k]===null||s[k]===undefined ? '' : s[k];
+const pos = k => +s[k] > 0;
+const set = k => s[k]!==null && s[k]!=='' && +s[k] >= 0;
+const choices = (k, opts) => `<div class="choices" role="group">${opts.map(([v,l]) =>
+  `<button class="ch ${String(s[k])===v?'sel':''}" data-k="${k}" data-v="${v}" aria-pressed="${String(s[k])===v}">${l}</button>`).join('')}</div>`;
+const num = (k, label, hint, pre='', unit='') => `<label class="f" for="f-${k}">${label}</label>
+  <div class="box">${pre?`<span>${pre}</span>`:''}<input id="f-${k}" data-k="${k}" type="number" min="0" step="any" inputmode="decimal" value="${esc(val(k))}">${unit?`<span>${unit}</span>`:''}</div>${hint?`<p class="hint">${hint}</p>`:''}`;
+const costRows = g => COSTS.filter(c => c.g===g).map(c => { const v = cost(c.k); return `<div class="cost ${v.on?'on':''}">
+  <label class="chk"><input type="checkbox" data-c="${c.k}" ${v.on?'checked':''}><span>${c.n}</span></label>
+  ${v.on?`<div class="amt"><div class="box"><span>$</span><input id="ca-${c.k}" data-ca="${c.k}" type="number" min="0" step="any" inputmode="decimal" value="${esc(v.amt??'')}" aria-label="${c.n} amount" placeholder="0"></div>
+  <div class="per"><button data-cp="${c.k}" data-v="mo" class="${v.per==='mo'?'sel':''}">a month</button><button data-cp="${c.k}" data-v="yr" class="${v.per==='yr'?'sel':''}">a year</button></div></div>`:''}</div>`; }).join('');
+const txt = (k, label, type, auto, hint) => `<label class="f" for="f-${k}">${label}</label>
+  <div class="box"><input id="f-${k}" data-t="${k}" type="${type}" autocomplete="${auto}" value="${esc(s[k])}"></div>${hint?`<p class="hint">${hint}</p>`:''}`;
+const okEmail = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s.email).trim());
+const seasonDays = () => Math.round((+s.months||0) * A.weeksPerMonth * (+s.dpw||0));
+const workDays = () => Math.max(0, seasonDays() - (+s.rain||0) - (+s.holidays||0) - (+s.office||0));
+const liveDays = () => s.months && s.dpw ? `About <b>${seasonDays()}</b> days in your season, minus <b>${(+s.rain||0)+(+s.holidays||0)+(+s.office||0)}</b> lost days = <b>${workDays()} working days</b> per season.` : '';
+
+/* ===== INTERVIEW ===== */
+const STEPS = [
+ {t:'Bills that keep coming: trucks, equipment and everyday costs', sub:'Check what your business pays for, busy season or not. Enter monthly or yearly amounts.',
+   body:()=>costRows(1), ok:()=>true},
+ {t:'Insurance and business bills', sub:'These come due whether you pour or not. It’s okay to leave some blank.',
+   body:()=>costRows(2), ok:()=>COSTS.some(c => s.costs[c.k]?.on && +s.costs[c.k].amt > 0)},
+ {t:'When do you work?', sub:'Your concrete season.',
+   body:()=>`<label class="f">How many months a year can you pour?</label>` + choices('months',[['12','All year'],['10','10'],['9','9'],['8','8'],['7','7']])
+     + `<label class="f">How many days a week do you usually work?</label>` + choices('dpw',[['4','4'],['5','5'],['5.5','5½'],['6','6']]),
+   ok:()=>!!s.months && !!s.dpw},
+ {t:'How many days do you lose?', sub:'Your best guess is fine. Count days in your season you can’t work a job.',
+   body:()=>num('rain','Rain and weather days per season','When it’s too wet, too cold or too hot to pour.','','days')
+     + num('holidays','Holidays and days off','','','days')
+     + num('office','Office-only days','Days spent only estimating, meeting customers or doing paperwork.','','days')
+     + `<div class="note"><p id="liveD">${liveDays()}</p></div>`,
+   ok:()=>set('rain') && set('holidays') && set('office') && workDays() > 0},
+ {t:'How many crews do you run at the same time?', sub:'Each crew working a job on the same day counts.',
+   body:()=>choices('crews',[['1','1 crew'],['2','2 crews'],['3','3 crews'],['4','4 or more']]), ok:()=>!!s.crews},
+ {t:'How much do you need to bring home?', sub:'Your own pay, for your household. We keep it separate from the business bills.',
+   body:()=>choices('payHow',[['yes','I know my number'],['skip','Skip this']])
+     + (s.payHow==='yes' ? num('pay','What you need to bring home','Before your personal taxes is fine.','$')
+        + `<div class="per" style="margin-top:10px;width:max-content"><button data-pp="mo" class="${s.payPer==='mo'?'sel':''}">a month</button><button data-pp="yr" class="${s.payPer==='yr'?'sel':''}">a year</button></div>` : ''),
+   ok:()=>s.payHow==='skip' || (s.payHow==='yes' && pos('pay'))},
+ /* LEAD CAPTURE: the coding agent wires this to the backend (see SPEC.md). Name + email required, phone and business optional. */
+ {t:'Where should we send your results?', sub:'We’ll show your number on the next screen and email you a copy.',
+   body:()=>txt('name','First name','text','given-name') + txt('email','Email','email','email')
+     + txt('phone','Phone (optional)','tel','tel','Only if you’d like a quick call about your results.')
+     + txt('biz','Business name (optional)','text','organization')
+     + `<div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>`
+     + `<p class="small" style="margin-top:16px">We’ll email your results and occasional tips for concrete contractors. Unsubscribe anytime. We never sell your information.</p>`,
+   ok:()=>String(s.name).trim().length > 0 && okEmail()},
+];
+
+/* ===== ENGINE (pure: state in, numbers out) ===== */
+function calc(s){
+  let monthlyOH = 0; for(const c of COSTS){ const v = s.costs[c.k]; if(v && v.on) monthlyOH += monthly(v); }
+  const yearOH = monthlyOH * 12, months = +s.months || 12, off = 12 - months, crews = +s.crews || 1;
+  const days = workDays(), crewDays = days * crews;
+  const gob = crewDays ? Math.round(yearOH / crewDays) : 0;           // rounded so the job math adds up on screen                      // Get Out of Bed Cost per crew-day
+  const payYear = s.payHow==='yes' ? (+s.pay||0) * (s.payPer==='mo' ? 12 : 1) : 0;
+  const payDay = crewDays ? Math.round(payYear / crewDays) : 0;                  // owner pay to earn per crew-day
+  const winterOH = monthlyOH * off, winterPay = payYear / 12 * off;
+  const setAside = months ? (winterOH + winterPay) / months : 0;     // per season month, to carry winter
+  return {monthlyOH, yearOH, months, off, crews, days, crewDays, gob, payYear, payDay, winterOH, winterPay, setAside, seasonMonthPay: months ? payYear/months : 0};
+}
+
+/* ===== RESULTS ===== */
+function results(){
+  const r = calc(s), jd = Math.max(0.5, Math.round((+s.jobDays||0)*2)/2);
+  const ex = [0.5,1,3,5];
+  return `<section>
+  <p class="step">Your results</p>
+  <h1>It costs you ${fmt(r.gob)} just to get out of bed.</h1>
+  <div class="hero">
+    <div class="big main"><span class="lbl">Your Get Out of Bed Cost</span><b>${fmt(r.gob)}</b><span>per crew, per working day</span></div>
+    <div class="big"><span class="lbl">Your bills that keep coming</span><b>${fmt(r.yearOH)}</b><span>a year (${fmt(r.monthlyOH)} a month)</span></div>
+  </div>
+  <p>That’s what it costs to keep your business open for one day, <b>before</b> concrete, labor, your pay or profit. It comes from ${fmt(r.yearOH)} in yearly bills spread over ${r.days} working days${r.crews>1 ? ` × ${r.crews} crews = ${r.crewDays} crew-days` : ''}.</p>
+
+  <h2>Build it into every job</h2>
+  <p class="sub" style="margin-bottom:12px">Charge it for every day a job ties up a crew: forming, pouring, coming back to cut or seal.</p>
+  <div class="split">
+   <table class="jt"><thead><tr><th>Job length</th><th>Get Out of Bed Cost</th>${r.payYear ? '<th>+ Your pay</th><th>Charge this <b>ON TOP</b> of labor &amp; materials</th>' : ''}</tr></thead><tbody>
+   ${ex.map(d => `<tr><td>${d===0.5?'Half day<br><span class="small">done by noon</span>':d===1?'1 day':`${d} days`}</td><td>${fmt(r.gob*d)}</td>${r.payYear ? `<td>${fmt(r.payDay*d)}</td><td class="tot">${fmt((r.gob+r.payDay)*d)}</td>` : ''}</tr>`).join('')}
+   <tr class="mine"><td><label for="jd" class="small">Your job</label><div class="box jd"><input id="jd" data-k="jobDays" type="number" min="0.5" step="0.5" inputmode="decimal" value="${esc(s.jobDays)}"><span>days</span></div></td>
+     <td id="jobOut">${fmt(r.gob*jd)}</td>${r.payYear ? `<td id="jobPay">${fmt(r.payDay*jd)}</td><td class="tot" id="jobTot">${fmt((r.gob+r.payDay)*jd)}</td>` : ''}</tr>
+   </tbody></table>
+  </div>
+  <div class="before"><b>Still before concrete, crew wages and profit.</b> These numbers only keep the doors open${r.payYear ? ' and pay you' : ''}. Every job’s price has to cover them first.</div>
+
+  ${r.off > 0 ? `<h2>Plan for winter</h2>
+  <div class="note warn"><p>You pour ${r.months} months, but your bills come all 12. ${r.payYear ? 'And you still have to eat in winter.' : ''}</p>
+   <p>Over the ${r.off} slow months, about <b>${fmt(r.winterOH)}</b> in bills keeps coming${r.payYear ? `, and you need <b>${fmt(r.winterPay)}</b> to cover your pay` : ''}.</p>
+   <p>So during the season, put away about <b>${fmt(r.setAside)} every month</b> so you can keep paying ${r.payYear ? 'yourself and ' : ''}the business bills through the winter${r.payYear ? `. You have to earn your whole year’s pay, ${fmt(r.payYear)}, in ${r.months} months: about ${fmt(r.seasonMonthPay)} a month while you’re pouring` : ''}.</p></div>` : ''}
+
+  <div class="note"><p><b>This is a quick estimate.</b> It uses your best guesses, so treat it as a starting point.</p></div>
+
+  <div class="cta"><h2>Want your real number?</h2>
+   <p>Book a free 20-minute call. We’ll look at your business together, and I’ll show you how Groundwork pins down your true Get Out of Bed Cost from your real numbers, along with 6 other tools you can put to work right away to make <b>this season</b> more successful:</p>
+   <p class="small" style="color:#c9d2ea">What to pay yourself · Your minimum job price · A yearly sales goal · A simple budget · Costs to cut · A simple bookkeeping system set up from scratch</p>
+   <a class="go" href="${BOOK_URL || '#book'}" target="_blank" rel="noopener" data-cta="results">Book my free call</a>${BOOK_URL ? '' : '<p class="small">Prototype: your booking link goes here.</p>'}</div>
+  <div class="nav"><button class="ghost" id="edit">Edit answers</button><button class="ghost" id="restart">Start over</button></div>
+  <p class="small" style="margin-top:28px">Estimates for planning only. Not tax or legal advice.</p>
+  </section>`;
+}
+
+/* ===== LEAD + USAGE COUNTS (live site; SPEC.md §4 and §6) =====
+   Results always show first. The lead is then sent in the background; if that fails it is only
+   logged in the browser console. Counts go through /t.js and never carry personal details. */
+const track = (n, p) => { try{ window.CFO && window.CFO.track(n, p); }catch(e){} };
+let hp = '';   // the hidden "website" field: people never see it, form-filling bots do
+const hash = t => { let h = 2166136261; for(let k = 0; k < t.length; k++){ h ^= t.charCodeAt(k); h = Math.imul(h, 16777619); } return (h>>>0).toString(36) + t.length.toString(36); };
+const cents = n => Math.round((+n || 0) * 100) / 100;
+const stepOnce = n => { try{ const k = 'cfo_step_' + n; if(sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); }catch(e){} track('check_step_' + n); };
+function sendLead(){
+  try{
+    const r = calc(s), a = JSON.parse(JSON.stringify(s));
+    const lead = {first_name: String(a.name ?? '').trim(), email: String(a.email ?? '').trim(),
+      phone: String(a.phone ?? '').trim(), business: String(a.biz ?? '').trim(), website: hp};
+    delete a.name; delete a.email; delete a.phone; delete a.biz;
+    const body = Object.assign(lead, {answers: a,
+      results: {get_out_of_bed_cost: r.gob, monthly_overhead: cents(r.monthlyOH), yearly_overhead: cents(r.yearOH),
+        season_days: seasonDays(), working_days: r.days, crews: r.crews, crew_days: r.crewDays, pay_per_day: r.payDay,
+        winter_bills: cents(r.winterOH), winter_pay: cents(r.winterPay), set_aside_monthly: cents(r.setAside),
+        pour_months: r.months, raw: r},
+      utm: (window.CFO && window.CFO.utm()) || {}, page: '/check'});
+    const key = hash(JSON.stringify(body));              // same answers, same person: send once
+    let last = null; try{ last = localStorage.getItem('gob_lead'); }catch(e){}
+    if(last === key) return;
+    try{ localStorage.setItem('gob_lead', key); }catch(e){}
+    body.submitted_at = new Date().toISOString();
+    track('lead_submitted');
+    if(window.CFO) window.CFO.fb('track', 'Lead');
+    const failed = why => { console.warn('Lead not saved:', why); try{ if(localStorage.getItem('gob_lead') === key) localStorage.removeItem('gob_lead'); }catch(e){} };
+    fetch('/api/lead', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), keepalive: true})
+      .then(res => { if(!res.ok) failed('HTTP ' + res.status); }, failed);
+  }catch(e){ console.warn('Lead not sent:', e); }
+}
+function arrived(from, to){
+  const n = STEPS.length;
+  if(to >= 0 && to < n) stepOnce(to + 1);
+  if(to >= n){ if(from === n - 1) sendLead(); track('results_viewed', {example: from < 0}); }
+}
+
+/* ===== RENDER ===== */
+const app = document.getElementById('app'), barEl = document.getElementById('bar');
+function render(){
+  const n = STEPS.length;
+  barEl.style.width = (i<0 ? 0 : Math.min(100, i/n*100)) + '%';
+  if(i < 0){
+    app.innerHTML = `<section class="welcome"><h1>What does it cost you just to get out of bed?</h1>
+      <p class="sub">Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.</p>
+      <div class="nav" style="justify-content:flex-start"><button class="go" id="start">Find my number</button><button class="ghost" id="sample">See an example</button></div>
+      <p class="small">Have a rough idea of your monthly bills. Best guesses are fine.</p></section>`;
+  } else if(i >= n){
+    app.innerHTML = results();
+  } else {
+    const st = STEPS[i];
+    app.innerHTML = `<section><p class="step">Question ${i+1} of ${n}</p><h1>${st.t}</h1>${st.sub?`<p class="sub">${st.sub}</p>`:''}
+      ${st.body()}<div class="nav"><button class="ghost" id="back">Back</button><button class="go" id="next" ${st.ok()?'':'disabled'}>${i===n-1?'See my number':'Next'}</button></div></section>`;
+  }
+  save();
+}
+const go = to => { const from = i, h = document.getElementById('f-website'); if(h) hp = h.value; i = to; render(); window.scrollTo(0,0); arrived(from, to); };
+const updNext = () => { const b = document.getElementById('next'); if(b) b.disabled = !STEPS[i].ok(); };
+const SAMPLE = {costs:{truck:{on:true,amt:650,per:'mo'},equip:{on:true,amt:400,per:'mo'},phone:{on:true,amt:80,per:'mo'},software:{on:true,amt:60,per:'mo'},
+  ins:{on:true,amt:3000,per:'yr'},wc:{on:true,amt:1800,per:'yr'},auto:{on:true,amt:2400,per:'yr'},mkt:{on:true,amt:150,per:'mo'}},
+  months:'9',dpw:'5',rain:25,holidays:5,office:10,crews:'1',payHow:'yes',pay:60000,payPer:'yr',jobDays:3,name:'Sample',email:'sample@example.com'};
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.k){ s[b.dataset.k] = b.dataset.v; render(); return; }
+  if(b.dataset.cp){ cost(b.dataset.cp).per = b.dataset.v; render(); return; }
+  if(b.dataset.pp){ s.payPer = b.dataset.pp; render(); return; }
+  if(b.id==='start'){ track('check_started'); go(0); }
+  if(b.id==='sample'){ track('example_viewed'); s = Object.assign(blank(), JSON.parse(JSON.stringify(SAMPLE))); go(STEPS.length); }
+  if(b.id==='next' && STEPS[i].ok()) go(i+1);
+  if(b.id==='back') go(i-1);
+  if(b.id==='edit') go(0);
+  if(b.id==='restart'){ s = blank(); go(-1); }
+});
+app.addEventListener('change', e => {
+  const t = e.target;
+  if(t.dataset.c){ cost(t.dataset.c).on = t.checked; render(); if(t.checked) document.getElementById('ca-'+t.dataset.c)?.focus(); }
+});
+app.addEventListener('input', e => {
+  const t = e.target;
+  if(t.dataset.k) s[t.dataset.k] = t.value==='' ? null : +t.value;
+  if(t.dataset.t) s[t.dataset.t] = t.value;
+  if(t.dataset.ca) cost(t.dataset.ca).amt = t.value==='' ? null : +t.value;
+  const ld = document.getElementById('liveD'); if(ld) ld.innerHTML = liveDays();
+  const jo = document.getElementById('jobOut');
+  if(jo){ const d = Math.max(0.5, Math.round((+s.jobDays||0)*2)/2), r = calc(s); jo.textContent = fmt(r.gob * d);
+    const jp = document.getElementById('jobPay'), jt = document.getElementById('jobTot');
+    if(jp) jp.textContent = fmt(r.payDay * d); if(jt) jt.textContent = fmt((r.gob + r.payDay) * d); }
+  save(); updNext();
+});
+app.addEventListener('keydown', e => {
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && i>=0 && i<STEPS.length && STEPS[i].ok()){ e.preventDefault(); go(i+1); }
+});
+render();
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+"""Quick checks on the site files. Run: python3 tests/test_site.py  (standard library only).
+
+What it checks: no request to Google or Facebook unless the pixel is turned on, the booking links
+open in a new tab, no bracketed placeholders show on the landing page, the privacy page is marked
+DRAFT and kept out of search engines, the share image is 1200x630, and every file the pages
+point to exists.
+"""
+
+import os
+import re
+import struct
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+SITE = os.path.join(ROOT, "site")
+BOOK = "https://calendar.app.google/cr1Dg2MzEfuiEjfXA"
+
+failures = []
+
+
+def check(ok, what):
+    print(("ok   " if ok else "FAIL ") + what)
+    if not ok:
+        failures.append(what)
+
+
+def read(name):
+    with open(os.path.join(SITE, name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def without_comments(html):
+    return re.sub(r"<!--.*?-->", "", html, flags=re.S)
+
+
+pages = {name: read(name) for name in ("index.html", "check.html", "privacy.html")}
+
+for name, html in pages.items():
+    check("fonts.googleapis" not in html and "gstatic" not in html, f"{name}: no Google Fonts")
+    check("facebook" not in html.lower() or name == "privacy.html", f"{name}: nothing from Facebook in the page")
+    check(re.search(r'src="https?://', html) is None, f"{name}: no scripts or images from other sites")
+    # Every local file the page points to exists.
+    for ref in re.findall(r'(?:href|src)="(/[^"?#]*)"', html):
+        if ref in ("/", "/check", "/privacy"):
+            continue
+        check(os.path.exists(os.path.join(SITE, ref.lstrip("/"))), f"{name}: {ref} exists")
+
+for name in ("index.html", "check.html"):
+    html = pages[name]
+    check('og:image" content="https://theconcretecfo.com/og.png"' in html, f"{name}: share image tag")
+    check("twitter:card" in html, f"{name}: Twitter card tag")
+    check('<script src="/t.js"></script>' in html and '<script src="/config.js"></script>' in html,
+          f"{name}: loads config.js and t.js")
+    # check.html builds its button from the BOOK_URL setting.
+    anchors = re.findall(r"<a [^>]*(?:" + re.escape(BOOK) + r"|\$\{BOOK_URL)[^>]*>", html)
+    check(len(anchors) >= 1, f"{name}: has booking links")
+    for a in anchors:
+        check('target="_blank"' in a and 'rel="noopener"' in a and "data-cta=" in a,
+              f"{name}: booking link opens in a new tab and is labelled")
+
+index = pages["index.html"]
+check(re.search(r"\[[A-Z][A-Z ]+\]", without_comments(index)) is None, "index.html: no bracketed placeholders showing")
+check('<a href="/privacy">Privacy</a>' in index, "index.html: footer links to /privacy")
+check(index.count('href="/check"') == 3, "index.html: three Find my number links to /check")
+check(BOOK in index and index.count(BOOK) == 3, "index.html: three booking links")
+
+check_html = pages["check.html"]
+check(f"const BOOK_URL = '{BOOK}'" in check_html, "check.html: booking link setting")
+check('id="f-website" name="website"' in check_html and 'tabindex="-1"' in check_html
+      and 'autocomplete="off"' in check_html, "check.html: hidden honeypot field")
+check("keepalive: true" in check_html and "'/api/lead'" in check_html, "check.html: lead sent with keepalive")
+check("localStorage.getItem('gob')" in check_html, "check.html: still saves progress under 'gob'")
+
+privacy = pages["privacy.html"]
+check("DRAFT — owner and legal review required" in privacy, "privacy.html: DRAFT banner")
+check('<meta name="robots" content="noindex">' in privacy, "privacy.html: noindex while a draft")
+check("<script" not in privacy, "privacy.html: no scripts")
+
+config = read("config.js")
+check(re.search(r'pixelId:\s*""', config) is not None, "config.js: Meta Pixel off (empty pixelId)")
+check("connect.facebook.net" in read("t.js"), "t.js: pixel snippet present for when it is turned on")
+
+with open(os.path.join(SITE, "og.png"), "rb") as fh:
+    head = fh.read(24)
+check(head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (1200, 630), "og.png: 1200x630 PNG")
+
+for f in ("fonts/red-hat-display.woff2", "fonts/red-hat-text.woff2", "fonts/OFL.txt"):
+    check(os.path.exists(os.path.join(SITE, f)), f"{f} exists")
+
+if failures:
+    print(f"\n{len(failures)} check(s) failed")
+    sys.exit(1)
+print("\nall site checks passed")
