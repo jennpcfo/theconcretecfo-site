@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete Profit Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, direct — a friend who knows money, never a lecture.
+   IDEA: a paycheck stub. The interview fills it in; the results hand you your real paycheck.
+   PICTURE: one question at a time, big tap targets; results open on a large "real pay per hour" figure and a pay stub.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the result. Red Hat Display + Red Hat Text.
+   LAYOUT: one calm column, max 600px, progress bar in the top band; stacks the same on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5a80,#a9b4d0);
+ --line:light-dark(#dbe1ee,#22305a);--panel:light-dark(#f3f5fa,#0f1d44);--navy:#0b1f4b;--mag:#e0115f;
+ --mag-soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0a7a4b,#4fd69a);--warn:light-dark(#a15c00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big b,.brand{font-family:"Red Hat Display",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
+.top .in{max-width:600px;margin:auto;display:flex;align-items:center;gap:16px}
+.brand{font-weight:900;font-size:18px;white-space:nowrap}
+.prog{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+main{max-width:600px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+.step{color:var(--soft);font-size:14px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:36px 0 12px}
+.sub{color:var(--soft);margin:0 0 24px}
+.choices{display:grid;gap:10px;margin:8px 0 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+.ch{min-height:56px;text-align:left;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:500}
+.ch:hover{border-color:var(--soft)}.ch.sel{border-color:var(--mag);background:var(--mag-soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+label.f{display:block;font-weight:500;margin:18px 0 6px}
+.box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.box:focus-within{border-color:var(--mag)}
+.box span{color:var(--soft);font-weight:700}
+.box input{flex:1;border:0;background:none;color:var(--ink);font:500 20px "Red Hat Text",sans-serif;padding:14px 8px;outline:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.cost{border:2px solid var(--line);border-radius:12px;padding:4px 14px;margin:8px 0}
+.cost.on{border-color:var(--mag)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-weight:500}
+.chk input{width:22px;height:22px;accent-color:var(--mag);flex:none}
+.amt{display:flex;gap:8px;align-items:center;padding:0 0 12px 34px;flex-wrap:wrap}
+.amt .box{flex:1;min-width:140px}.amt .box input{font-size:18px;padding:10px 6px}
+.per{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.per button{border:0;background:none;padding:10px 14px;min-height:44px;font-size:15px}
+.per button.sel{background:var(--navy);color:#fff}
+.slide{display:flex;align-items:center;gap:18px;margin:20px 0}
+.slide output{font:700 40px "Red Hat Display",sans-serif;color:var(--mag);min-width:3.2ch}
+.slide input{flex:1;accent-color:var(--mag);height:44px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.go,.ghost{min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
+.go{background:var(--mag);color:#fff;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
+.ghost{background:none;border:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.big{background:var(--panel);border-radius:16px;padding:18px 20px}
+.big.main{background:var(--navy);color:#fff}
+.big .lbl{display:block;font-size:14px;opacity:.8}
+.big b{display:block;font-size:clamp(36px,9vw,56px);line-height:1.05;margin:4px 0}
+.big.main b{color:#ff4d8d}
+.verdict{display:inline-block;font:700 15px "Red Hat Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
+.v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:light-dark(#fff3dd,#3a2a08);color:var(--warn)}
+.v-real{background:light-dark(#e2f6ec,#0b3324);color:var(--ok)}
+table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px solid var(--ink)}
+.stub td{padding:10px 4px;border-bottom:1px dashed var(--line)}
+.stub td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stub tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.stub tr.keep td{font-weight:700;color:var(--mag);font-size:18px}
+.bars{display:grid;gap:14px}
+.bar .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.bar .row b{white-space:nowrap}
+.track{height:14px;background:var(--panel);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px;background:var(--soft)}
+.track i.should{background:var(--mag)}
+.split{background:var(--panel);border-radius:16px;padding:18px 20px}
+.sbar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--line)}
+.sbar i.pay,.dot.pay{background:var(--navy)}.sbar i.pro,.dot.pro{background:var(--mag)}
+:root[data-theme=dark] .sbar i.pay,:root[data-theme=dark] .dot.pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar i.pay,:root:not([data-theme=light]) .dot.pay{background:#8fa3d9}}
+.skeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;line-height:1.4}
+.skeys b{font:700 22px "Red Hat Display",sans-serif}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.plist{margin-top:14px;display:grid;gap:2px}
+.pi{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.35}
+.pi b{white-space:nowrap;font-variant-numeric:tabular-nums}.pi .dot{margin-top:5px}
+.pi.tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}.pi.tot b{color:var(--mag);font-size:20px}
+.c-fixed{background:#f5a623}.c-mat{background:#7d8bb3}.c-help{background:#5fa8d3}.c-drive{background:#9b7ede}.c-fees{background:#b8c0d6}
+.c-pay{background:var(--navy)}.c-profit{background:var(--mag)}
+:root[data-theme=dark] .c-pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c-pay{background:#8fa3d9}}
+.mlist{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.mhead{font-size:13px;color:var(--soft);font-weight:500;padding-bottom:6px}
+.mrow{margin-bottom:8px}.mrow .box input{font-size:17px;padding:10px 4px}
+.mname{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 17px "Red Hat Text",sans-serif;padding:12px;width:100%}
+.mname:focus{border-color:var(--mag);outline:0}
+.mx{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--soft);border-radius:10px}.mx:hover{background:var(--panel)}.mx:disabled{opacity:.25}
+.madd{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
+.mtot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}.mtot b{color:var(--mag);font-size:20px}
+.cta{margin-top:36px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
+.cta h2{margin:0 0 8px;color:#fff}.cta p{margin:0 0 16px}.cta .small{color:#c9d2ea;margin:10px 0 0}
+.cta a.go{display:inline-flex;align-items:center;text-decoration:none;margin-left:0}
+.note{background:var(--panel);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note p{margin:6px 0}
+.note.warn{background:light-dark(#fff3dd,#3a2a08);border-left:4px solid var(--warn)}
+ul.les{padding-left:20px}ul.les li{margin:8px 0}
+.small{font-size:13px;color:var(--soft)}
+.welcome .go{margin-left:0}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.amt{padding-left:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="brand">The Concrete CFO</div><div class="prog" aria-hidden="true"><i id="bar"></i></div></div></header>
+<main id="app"><h1>Loading…</h1></main>
+<script>
+{
+/* ===== SETTINGS ===== */
+const BOOK_URL = 'https://calendar.app.google/cr1Dg2MzEfuiEjfXA';   // TODO: booking link for the free Profit Check call (Calendly, Google appointment page, etc.)
+
+/* ===== ASSUMPTIONS (review before launch) ===== */
+const A = {
+  mileRate: 0.725, // $ per business mile: 2026 IRS standard rate. Update each January.
+  milesPerTrip: 20, // round-trip miles per job, used when they answer "I don't know" to miles. PLACEHOLDER.
+  hoursPerTrip: 4,  // hourly sellers with no job count: assume one trip per this many hours worked. PLACEHOLDER.
+  evenBand: 0.01,   // "Breaking even" = money left within ±1% of sales (or ±$25)
+};
+/* Checklist costs. typ = "typical" monthly estimate used only to show what skipped costs might add.
+   PLACEHOLDER values: replace with sourced figures before launch. */
+const COSTS = [
+  {k:'truck',n:'Truck payments',g:1,typ:0},
+  {k:'equip',n:'Equipment payments or rental (mixers, saws, trowels)',g:1,typ:200},
+  {k:'tools',n:'Small tools and replacements',g:1,typ:75},
+  {k:'yard',n:'Shop, yard or storage rent',g:1,typ:0},
+  {k:'phone',n:'Cell phone',g:1,typ:50},
+  {k:'software',n:'Software (estimating, QuickBooks)',g:1,typ:40},
+  {k:'ins',n:'General liability insurance',g:2,typ:200},
+  {k:'wc',n:'Workers’ comp',g:2,typ:0},
+  {k:'auto',n:'Commercial auto insurance',g:2,typ:150},
+  {k:'mkt',n:'Marketing (website, ads, yard signs)',g:2,typ:75},
+  {k:'lic',n:'Licenses, permits and bonds',g:2,typ:25},
+  {k:'books',n:'Bookkeeping or tax prep',g:2,typ:100},
+  {k:'fees',n:'Card and payment fees',g:2,varies:true,typ:S=>S*0.01},
+  {k:'other',n:'Other',g:2,typ:0},
+];
+
+/* ===== STATE ===== */
+const blank = () => ({months:'',jPsf:null,jSqft:null,sqftMo:null,goalHow:'',goal:null,sell:'',what:'',charge:'',mode:'',jPrice:null,jBilled:null,jCount:null,jBatchHow:'',jBatch:null,jPerH:null,jPerM:null,jExtra:null,jHelpH:null,jMat:null,jMiles:null,salesHow:'',price:null,billed:null,sales:null,count:null,hoursHow:'',perH:null,perM:null,extra:null,hours:null,helper:'',hHours:null,hRate:null,
+  materials:null,mats:[{n:'',a:null}],milesHow:'',miles:null,costs:{},payHow:'',payAmt:null,payJobs:null,fairRate:null,profit:15,tax:25});
+let s = blank(), i = -1;
+try{ const saved = JSON.parse(localStorage.getItem('ccfo')||'null'); if(saved){ s = Object.assign(blank(), saved.s); i = saved.i; if(!s.milesHow && s.miles!==null) s.milesHow='know'; if(!s.salesHow && s.sales!==null) s.salesHow='total'; if(!s.mode && s.sales!==null) s.mode='month'; if(s.mode==='job' && !s.jBatchHow) s.jBatchHow='one';
+    if(!saved.s.mats){ const old = s.mode==='job' ? s.jMat : s.materials; s.mats = old ? [{n:'Materials',a:+old},{n:'',a:null}] : [{n:'',a:null}]; } if(!s.hoursHow && s.hours!==null) s.hoursHow='total'; } }catch(e){}
+const save = () => { try{ localStorage.setItem('ccfo', JSON.stringify({s,i})); }catch(e){} };
+const cost = k => (s.costs[k] ||= {on:false,amt:null,per:'mo'});
+const monthly = v => (+v.amt||0) / (v.per==='yr' ? 12 : 1);
+
+/* ===== HELPERS ===== */
+const esc = t => String(t??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => (n<0?'−$':'$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+const unit = () => ({hour:'hour',job:'job',project:'project',item:'item'}[s.charge] || 'job');
+const uJ = () => s.charge==='hour' ? 'job' : unit();           // the "one typical ___" word
+const batch = () => s.charge!=='hour' && s.jBatchHow==='batch';
+const one = () => batch() ? 'batch' : uJ();                     // what time, materials, helper and miles are asked "for one ___"
+const perItemMin = () => { const t = (+s.jPerH||0)*60 + (+s.jPerM||0); return batch() && +s.jBatch ? t/(+s.jBatch) : t; };
+const priceUnit = () => s.mode==='job' ? uJ() : unit();
+const hm = (kh, km) => `<div class="two"><div class="box"><input data-k="${kh}" type="number" min="0" step="any" inputmode="decimal" value="${esc(val(kh))}" aria-label="Hours"><span>hrs</span></div>
+  <div class="box"><input data-k="${km}" type="number" min="0" max="59" step="1" inputmode="numeric" value="${esc(val(km))}" aria-label="Minutes"><span>min</span></div></div>`;
+const matTotal = () => s.mats.reduce((t,m) => t + (+m.a||0), 0);
+const matList = () => `<div class="mlist" role="group" aria-label="Supplies and materials">
+  <div class="mhead"><span>Material or job cost</span><span>Cost</span><span></span></div>
+  ${s.mats.map((m,j) => `<div class="mrow">
+    <input class="mname" id="mn-${j}" data-mi="${j}" data-mf="n" type="text" value="${esc(m.n)}" placeholder="${j===0?'Example: ready-mix concrete':j===1?'Example: rebar and wire mesh':'Another material'}" aria-label="Supply ${j+1}">
+    <div class="box"><span>$</span><input id="ma-${j}" data-mi="${j}" data-mf="a" type="number" min="0" step="any" inputmode="decimal" value="${esc(m.a??'')}" aria-label="Cost of supply ${j+1}" placeholder="0"></div>
+    <button class="mx" data-mdel="${j}" aria-label="Remove supply ${j+1}" ${s.mats.length===1?'disabled':''}>×</button></div>`).join('')}
+  <button class="madd" id="madd">+ Add a line</button>
+  <div class="mtot"><span>Total</span><b id="matTot">${fmt2(matTotal())}</b></div></div>
+  <p class="hint">Press Enter to add a new line. Leave it blank if you don’t use any.</p>`;
+const fmt2 = v => Math.round(v*100) % 100 ? '$' + v.toFixed(2) : fmt(v);
+const val = k => s[k]===null||s[k]===undefined ? '' : s[k];
+const choices = (k, opts) => `<div class="choices" role="group">${opts.map(([v,l]) =>
+  `<button class="ch ${s[k]===v?'sel':''}" data-k="${k}" data-v="${v}" aria-pressed="${s[k]===v}">${l}</button>`).join('')}</div>`;
+const field = (k, label, pre, hint, type='number', ph='') => `<label class="f" for="f-${k}">${label}</label>
+  <div class="box">${pre?`<span>${pre}</span>`:''}<input id="f-${k}" data-k="${k}" type="${type}" ${type==='number'?'min="0" step="any" inputmode="decimal"':''}
+  value="${esc(val(k))}" placeholder="${esc(ph)}"></div>${hint?`<p class="hint">${hint}</p>`:''}`;
+const money = (k,l,h) => field(k,l,'$',h);
+const num = (k,l,h) => field(k,l,'',h);
+const slider = (k,min,max) => `<div class="slide"><output id="o-${k}">${s[k]}%</output>
+  <input type="range" data-k="${k}" min="${min}" max="${max}" step="1" value="${s[k]}" aria-label="Percent"></div>`;
+const costRows = g => COSTS.filter(c => c.g===g).map(c => { const v = cost(c.k); return `<div class="cost ${v.on?'on':''}">
+  <label class="chk"><input type="checkbox" data-c="${c.k}" ${v.on?'checked':''}><span>${c.n}</span></label>
+  ${v.on?`<div class="amt"><div class="box"><span>$</span><input id="ca-${c.k}" data-ca="${c.k}" type="number" min="0" step="any" inputmode="decimal" value="${esc(v.amt??'')}" aria-label="${c.n} amount" placeholder="0"></div>
+  <div class="per"><button data-cp="${c.k}" data-v="mo" class="${v.per==='mo'?'sel':''}">a month</button><button data-cp="${c.k}" data-v="yr" class="${v.per==='yr'?'sel':''}">a year</button></div></div>`:''}</div>`; }).join('');
+const pos = k => +s[k] > 0;
+const set = k => s[k]!==null && s[k]!=='' && +s[k] >= 0;
+
+/* ===== INTERVIEW (one idea per screen) ===== */
+const STEPS = [
+ /* --- Optional goal (asked first) --- */
+ {t:'Do you have a money goal?', sub:'Optional. We’ll show you what it takes to get there.',
+   body:()=>choices('goalHow',[['yes','Yes, I want my business to pay me a certain amount'],['no','No, just show me my numbers']])
+     + (s.goalHow==='yes' ? money('goal','How much do you want to take home each month?','Money in your pocket, after costs and taxes.') : ''),
+   ok:()=>s.goalHow==='no' || (s.goalHow==='yes' && pos('goal'))},
+
+ {t:'What kind of concrete work do you do?', body:()=>choices('sell',[['flat','Flatwork<br><span class="small">Driveways, patios, sidewalks</span>'],['deco','Decorative or stamped'],['found','Foundations and footers'],['comm','Commercial'],['mix','A mix of these']])
+   + field('what','Your business name (optional)','','','text','Smith Concrete'), ok:()=>!!s.sell},
+ {t:'How do you price your work?', body:()=>choices('charge',[['sqft','By the square foot'],['job','By the job'],['hour','By the hour']]), ok:()=>!!s.charge},
+ {t:'How do you want to look at your numbers?', sub:'Pick whichever is easier. You’ll get the same answers either way.',
+   body:()=>choices('mode',[['job',`One typical ${uJ()}<br><span class="small">Easiest if you know your price and how long it takes</span>`],
+                            ['month',`A whole month<br><span class="small">Easiest if you know last month’s totals</span>`]]), ok:()=>!!s.mode},
+
+ /* --- One typical job path --- */
+ {show:()=>s.mode==='job', t:()=>`One typical ${uJ()}`, sub:'If it varies, use your best average.', body:()=>
+   (s.charge==='hour' ? money('jPrice','Your hourly rate') + num('jBilled','Hours you charge for on a typical job')
+    : s.charge==='sqft' ? money('jPsf','Your price per square foot') + num('jSqft','Square feet on a typical job')
+        + `<p class="hint" id="liveJ">${pos('jPrice') ? `That’s about <b>${fmt(s.jPrice)}</b> per job.` : ''}</p>`
+                      : money('jPrice',`What do you charge for one ${unit()}?`))
+   + num('jCount',`How many ${uJ()}s do you do in a typical month?`,'We use this to spread out your monthly costs.'),
+   ok:()=>pos('jPrice') && pos('jCount') && (s.charge!=='hour' || pos('jBilled')) && (s.charge!=='sqft' || (pos('jPsf') && pos('jSqft')))},
+ {show:()=>s.mode==='job', t:'How many hours do you put into one job?', sub:'Your own time, start to finish: quoting, prep, forming, pouring, finishing, cleanup.',
+   body:()=>(s.charge!=='item' ? '' : choices('jBatchHow',[['one',`One ${uJ()} at a time`],['batch',`In batches<br><span class="small">Like baking 24 cupcakes at once</span>`]]))
+     + (s.charge==='item' && !s.jBatchHow ? '' :
+       (batch() ? num('jBatch',`How many ${uJ()}s in one batch?`) : '')
+       + `<label class="f">Time for one ${one()}</label>` + hm('jPerH','jPerM')
+       + (batch() ? `<p class="hint" id="liveB">${perItemMin() ? `That’s about <b>${Math.round(perItemMin())} minutes</b> per ${uJ()}.` : ''}</p>` : '<p class="hint">If it varies, use your best average.</p>')
+       + num('jExtra',`Extra hours a month not tied to one ${one()}`,'Estimates, calls, ordering, bookkeeping, equipment upkeep. Enter 0 if none.')),
+   ok:()=>(s.charge!=='item' || s.jBatchHow==='one' || (s.jBatchHow==='batch' && pos('jBatch'))) && (pos('jPerH')||pos('jPerM'))},
+ {show:()=>s.mode==='job', t:'Do you have a crew?', body:()=>choices('helper',[['yes','Yes'],['no','No, just me']])
+   + (s.helper==='yes' ? num('jHelpH','Total crew hours on one job','Add up everyone’s hours. 2 guys × 10 hours = 20.') + money('hRate','Average crew pay per hour','Include payroll taxes if you can. A rough average is fine.') : ''),
+   ok:()=>s.helper==='no' || (s.helper==='yes' && pos('jHelpH') && pos('hRate'))},
+ {show:()=>s.mode==='job', t:'Supplies and materials', sub:'For one job. Concrete, pump truck, rebar, forms, sealer, dump fees, anything that goes into it.',
+   body:()=>matList(), ok:()=>true},
+ {show:()=>s.mode==='job', t:()=>`How far do you drive for one ${one()}?`, sub:'Round trip. To the job, the supply yard, the dump.',
+   body:()=>choices('milesHow',[['know','I know the miles'],['unk','I don’t know'],['none','None. I don’t drive for this work']])
+     + (s.milesHow==='know' ? num('jMiles','Miles round trip')
+       : s.milesHow==='unk' ? `<div class="note"><p>No problem. We’ll estimate about ${A.milesPerTrip} miles round trip.</p></div>` : ''),
+   ok:()=>s.milesHow==='unk' || s.milesHow==='none' || (s.milesHow==='know' && set('jMiles'))},
+
+ /* --- Whole month path --- */
+ {show:()=>s.mode==='month', t:'How much did you bring in last month?', sub:'Pick the easiest way to answer.',
+   body:()=>choices('salesHow',[['price',`I know my price per ${s.charge==='sqft'?'square foot':unit()}`],['total','I know my total sales']])
+     + (s.salesHow==='price'
+        ? (s.charge==='sqft' ? money('price','Your price per square foot','If it depends, use your best average.') + num('sqftMo','Square feet you poured last month')
+            : money('price',`How much do you charge per ${unit()}?`,'If it depends, use your best average.'))
+          + (s.charge==='hour' ? num('billed','How many hours did you charge for last month?') : num('count',`How many ${unit()}s did you do last month?`))
+          + `<p class="hint" id="live">${pos('sales') ? `That’s about <b>${fmt(s.sales)}</b> last month.` : ''}</p>`
+        : s.salesHow==='total'
+        ? money('sales','Total sales last month','All the money customers paid you.') + (s.charge!=='hour' ? num('count',`How many ${unit()}s last month?`) : '')
+        : ''),
+   ok:()=>s.salesHow==='price' ? pos('price') && pos(s.charge==='hour' ? 'billed' : 'count') && (s.charge!=='sqft' || pos('sqftMo'))
+        : s.salesHow==='total' && pos('sales') && (s.charge==='hour' || pos('count'))},
+ {show:()=>s.mode==='month', t:'How much time did you put in last month?', sub:'Your own hours. Count estimates, driving, ordering and paperwork too.',
+   body:()=> s.charge==='hour'
+     ? num('hours','Total hours you worked', pos('billed') ? `You charged for ${s.billed} hours. Add the time you didn’t charge for.` : '')
+     : choices('hoursHow',[['per',`I know how long one ${unit()} takes`],['total','I know my total hours']])
+       + (s.hoursHow==='per'
+          ? `<label class="f">How long does one ${unit()} take, start to finish?</label>
+             <div class="two"><div class="box"><input data-k="perH" type="number" min="0" step="any" inputmode="decimal" value="${esc(val('perH'))}" aria-label="Hours"><span>hrs</span></div>
+             <div class="box"><input data-k="perM" type="number" min="0" max="59" step="1" inputmode="numeric" value="${esc(val('perM'))}" aria-label="Minutes"><span>min</span></div></div>
+             <p class="hint">If it depends, use your best average.</p>`
+            + num('extra','Extra hours last month not tied to one '+unit(),'Estimates, calls, ordering, bookkeeping, equipment upkeep.')
+            + `<p class="hint" id="liveH">${pos('hours') ? `That’s about <b>${Math.round(s.hours)} hours</b> last month.` : ''}</p>`
+          : s.hoursHow==='total' ? num('hours','Total hours') : ''),
+   ok:()=> s.charge==='hour' ? pos('hours') : s.hoursHow==='per' ? (pos('perH')||pos('perM')) && pos('hours') : s.hoursHow==='total' && pos('hours')},
+ {show:()=>s.mode==='month', t:'Do you have a crew?', body:()=>choices('helper',[['yes','Yes'],['no','No, just me']])
+   + (s.helper==='yes' ? num('hHours','Total crew hours last month','Add up everyone’s hours.') + money('hRate','Average crew pay per hour','Include payroll taxes if you can. A rough average is fine.') : ''),
+   ok:()=>s.helper==='no' || (s.helper==='yes' && pos('hHours') && pos('hRate'))},
+ {show:()=>s.mode==='month', t:'Supplies and materials', sub:'What you spent last month. Concrete, pump truck, rebar, forms, sealer, dump fees, anything that went into your jobs.',
+   body:()=>matList(), ok:()=>true},
+ {show:()=>s.mode==='month', t:'How many miles did you drive for work?', sub:'Last month. To jobs, the supply yard, estimates.',
+   body:()=>choices('milesHow',[['know','I know my miles'],['unk','I don’t know'],['none','None. I don’t drive for this work']])
+     + (s.milesHow==='know' ? num('miles','Miles','Enter 0 if none.')
+       : s.milesHow==='unk' ? `<div class="note"><p>No problem. We’ll estimate about ${A.milesPerTrip} miles round trip per ${s.charge==='hour'?'trip':unit()}.</p></div>` : ''),
+   ok:()=>s.milesHow==='unk' || s.milesHow==='none' || (s.milesHow==='know' && set('miles'))},
+ {t:'Trucks, equipment and everyday costs', sub:()=>`Check what your business pays for. Enter monthly or yearly amounts.${s.mode==='job'?' We’ll spread them across your jobs.':''}`, body:()=>costRows(1), ok:()=>true},
+ {t:'Insurance and business costs', sub:'Check what your business pays. It’s okay to leave some blank.', body:()=>costRows(2), ok:()=>true},
+ {t:'How many months a year can you pour?', sub:'Most Ohio crews slow down or stop in winter. Your truck payment and insurance don’t.',
+   body:()=>choices('months',[['12','All year'],['10','About 10 months'],['9','About 9 months'],['8','About 8 months'],['7','7 or fewer']]), ok:()=>!!s.months},
+ {t:'How do you pay yourself?', body:()=>choices('payHow',[['hour','An hourly wage'],['job',`Per ${unit()==='hour'?'job':unit()}`],['month','A set amount each month'],['left','Whatever’s left over'],['none','I don’t pay myself']])
+   + ({hour:money('payAmt','How much per hour?'),
+       job:money('payAmt',`About how much per ${unit()==='hour'?'job':unit()}?`) + (!pos('count') || (s.charge==='hour' && s.mode!=='job') ? num('payJobs','How many a month?') : ''),
+       month:money('payAmt','How much per month?'),
+       left:money('fairRate','What would you pay someone else to do your work, per hour?','Think about what you’d pay a good foreman or finisher.'),
+       none:money('fairRate','What would you pay someone else to do your work, per hour?','Think about what you’d pay a good foreman or finisher.')}[s.payHow] || ''),
+   ok:()=>!!s.payHow && ({hour:pos('payAmt'),job:pos('payAmt') && (pos('payJobs') || ((s.charge!=='hour' || s.mode==='job') && pos('count'))),month:pos('payAmt'),left:pos('fairRate'),none:pos('fairRate')}[s.payHow])},
+ {t:'How much profit on top of your pay?', sub:'Profit is extra. It carries you through winter, replaces equipment and grows the business.', body:()=>slider('profit',0,40), ok:()=>true},
+ {t:'How much should you set aside for taxes?', sub:'A rough estimate. A tax pro can give you your real number.', body:()=>slider('tax',0,40), ok:()=>true},
+];
+
+/* ===== CALCULATOR ENGINE (pure: state in, numbers out) ===== */
+function calc(s){
+  const S = +s.sales||0, hrs = +s.hours||0, p = s.profit/100, tx = s.tax/100;
+  const mat = +s.materials||0;
+  const helper = s.helper==='yes' ? (+s.hHours||0)*(+s.hRate||0) : 0;
+  const milesEst = s.milesHow==='unk';
+  const trips = (s.charge!=='hour' || s.mode==='job') && +s.count ? +s.count : Math.ceil(hrs / A.hoursPerTrip);
+  const miles = s.milesHow==='none' ? 0 : milesEst ? trips * A.milesPerTrip : (+s.miles||0);
+  const drive = miles * A.mileRate;
+  const wf = 12 / (+s.months || 12);           // winter: 12 months of fixed costs earned in the months you can pour
+  let counted = 0, fees = 0, skipped = 0, fixedRaw = 0; const skippedList = [];
+  for(const c of COSTS){ const v = s.costs[c.k];
+    if(v && v.on){ const m = monthly(v); if(c.varies){ fees += m; counted += m; } else { fixedRaw += m; counted += m*wf; } }
+    else { const t = typeof c.typ==='function' ? c.typ(S) : c.typ*wf; if(t>0){ skipped += t; skippedList.push(c); } } }
+  const costs = mat + helper + drive + counted;
+  const left = S - costs;                       // money left for the owner, before taxes
+  const taxSet = Math.max(0,left) * tx;
+  const keep = left - taxSet;
+  const units = s.charge==='hour' && s.mode!=='job' ? hrs : (+s.count||0);
+  const jobs = (s.mode==='job' ? +s.count : +s.payJobs) || +s.count || 0;
+  const wage = {hour:+s.payAmt, job:jobs&&hrs ? (+s.payAmt*jobs)/hrs : 0, month:hrs ? +s.payAmt/hrs : 0,
+                left:+s.fairRate, none:+s.fairRate}[s.payHow] || 0;   // fair hourly wage for the owner
+  const planned = {hour:+s.payAmt*hrs, job:+s.payAmt*jobs, month:+s.payAmt}[s.payHow] ?? null;
+  const ownerPay = wage * hrs;
+  const target = (costs + ownerPay) / (1 - p);  // sales needed: costs + fair pay, with p% of sales left as profit
+  const target2 = (costs + skipped + ownerPay) / (1 - p);
+  const profitNow = S - costs - ownerPay;
+  const realHr = hrs ? left/hrs : 0, realHrAfter = hrs ? keep/hrs : 0, realHr2 = hrs ? (left-skipped)/hrs : 0;
+  const priceNow = units ? S/units : 0, priceMin = units ? target/units : 0, priceMin2 = units ? target2/units : 0;
+  const shouldLeft = target - costs;            // = fair pay + profit goal, at the sales you need
+  const shouldHr = hrs ? shouldLeft/hrs : 0;    // what you should make per hour (wage + profit)
+  const profitGoal = shouldLeft - ownerPay;
+  const even = Math.abs(left) <= Math.max(25, S*A.evenBand);
+  // Verdict ladder: losing money → breaking even → underpaid → almost there (paid, profit short) → real business
+  const verdict0 = even ? 'even' : left < 0 ? 'losing' : realHr < wage ? 'under' : left < shouldLeft ? 'almost' : 'real';
+  const verdict = verdict0==='real' && p===0 ? 'noprofit' : verdict0;   // 0% profit goal can't be a real business
+  const priceAt10 = units ? (costs + ownerPay) / 0.9 / units : 0;
+  // Minimum price, broken into what each job/hour has to cover (pieces sum to priceMin)
+  const fixed = counted - fees;                 // ongoing costs that come out every month, busy or not
+  const per = x => units ? x/units : 0;
+  const parts = [
+    {k:'fixed', n:'Ongoing costs', d:'Trucks, equipment, insurance and the rest. Due every month, busy or not.', v:per(fixed)},
+    {k:'mat',   n:'Materials and supplies', v:per(mat)},
+    {k:'help',  n:'Crew pay', v:per(helper)},
+    {k:'drive', n:'Driving', v:per(drive)},
+    {k:'fees',  n:'Card and payment fees', v:per(fees)},
+    {k:'pay',   n:'Your pay', v:per(ownerPay)},
+    {k:'profit',n:'Profit', d:'Your cushion for slow months.', v:per(target - costs - ownerPay)},
+  ].filter(x => x.v > 0.5);
+  const slowFixed = units ? fixed/(units/2) : 0; // ongoing cost per job if work drops by half
+  return {wf,fixedRaw,months:+s.months||12,fixed,fees,parts,slowFixed,S,hrs,mat,helper,miles,milesEst,drive,counted,costs,left,taxSet,keep,wage,planned,ownerPay,target,target2,profitNow,
+          realHr,realHrAfter,realHr2,shouldLeft,shouldHr,profitGoal,skipped,skippedList,units,priceNow,priceMin,priceMin2,verdict,p,priceAt10};
+}
+
+/* ===== GOAL ENGINE: what it takes to put $G a month in your pocket (after costs and taxes) ===== */
+function calcGoal(s, r){
+  const G = +s.goal||0; if(s.goalHow!=='yes' || !G || !r.units) return null;
+  const need = G / (1 - s.tax/100);                       // money left before taxes
+  const vPer = (r.mat + r.helper + r.drive + r.fees) / r.units; // costs that grow with each job/item
+  const margin = r.priceNow - vPer;                       // what each one adds toward fixed costs and you
+  const hrsPer = r.hrs / r.units;
+  const unitsNeed = margin > 0 ? Math.ceil((need + r.fixed) / margin) : null;
+  const hrsNeed = unitsNeed ? unitsNeed * hrsPer : null;
+  const priceNeed = (need + r.fixed) / r.units + vPer;    // price to hit the goal at today’s volume
+  return {G, need, vPer, margin, hrsPer, unitsNeed, hrsNeed, priceNeed, there: r.keep >= G,
+          hrGoal: hrsNeed ? need / hrsNeed : 0};
+}
+
+/* ===== RESULTS ===== */
+function goalHtml(r, u){
+  const g = calcGoal(s, r); if(!g) return '';
+  const us = n => `${Math.round(n).toLocaleString('en-US')} ${u}${Math.round(n)===1?'':'s'}`;
+  const wk = n => Math.round(n / 4.33);
+  if(g.there) return `<h2>Your goal: ${fmt(g.G)} a month</h2><div class="split"><p style="margin:0"><b>You’re already there.</b> Last month you kept about ${fmt(r.keep)} after costs and taxes.</p></div>`;
+  return `<h2>Your goal: ${fmt(g.G)} a month</h2>
+  <p class="sub" style="margin-bottom:14px">To keep ${fmt(g.G)} after taxes, you need about <b>${fmt(g.need)}</b> left after costs each month. Two ways to get there:</p>
+  <div class="split">
+   ${g.unitsNeed ? `<div class="pi"><span class="dot c-pay"></span><span><b>Sell more at your current price</b><br><span class="small">About ${us(g.unitsNeed)} a month (you did ${us(r.units)}). That’s about ${Math.round(g.hrsNeed)} hours a month, or ${wk(g.hrsNeed)} hours a week.</span></span><b></b></div>`
+     : `<div class="pi"><span class="dot c-fixed"></span><span><b>Selling more won’t get you there.</b><br><span class="small">At your current price, each ${u} costs more than it brings in. Raise your price first.</span></span><b></b></div>`}
+   <div class="pi"><span class="dot c-profit"></span><span><b>Or raise your price</b><br><span class="small">Charge about ${fmt(g.priceNeed)} per ${u} and keep doing ${us(r.units)} a month.</span></span><b></b></div>
+  </div>
+  ${g.unitsNeed ? `<div class="note"><p><b>Is it worth your time?</b> At your current price, hitting this goal pays you about <b>${fmt(g.hrGoal)} an hour</b>${r.wage ? `, compared with the ${fmt(r.wage)} you said your time is worth` : ''}.${r.wage && g.hrGoal < r.wage ? ' Raising your price gets you there with fewer hours.' : ''}</p></div>` : ''}`;
+}
+
+function results(){
+  const r = calc(s), u = priceUnit();
+  const job = s.mode==='job' && r.units > 0, d = job ? r.units : 1;   // one-typical-job view divides monthly numbers by jobs
+  const sqftJob = s.charge==='sqft' ? (s.mode==='job' ? +s.jSqft : (+s.sqftMo && r.units ? +s.sqftMo/r.units : 0)) : 0;
+  const D = x => x/d, hrsShow = Math.round(D(+s.hours)*10)/10;
+  const fu = v => Math.abs(v) < 100 && Math.round(Math.abs(v)*100) % 100 ? (v<0?'−$':'$') + Math.abs(v).toFixed(2) : fmt(v);   // cents for small per-item amounts
+  const hrsLbl = D(+s.hours) < 1 ? `${Math.round(D(+s.hours)*60)} minutes` : `${hrsShow.toLocaleString('en-US')} hours`;
+  const V = {losing:['Losing money',`Your costs were more than your sales. You paid ${fu(-D(r.left))} to do this work ${job ? 'on each '+u : 'last month'}.`],
+             even:['Breaking even','Your sales just covered your costs. Nothing was left to pay you for your time.'],
+             under:['Underpaid',`You kept ${fmt(r.realHr)} an hour. That’s less than the ${fmt(r.wage)} your time is worth, so the business isn’t paying you what your work is worth yet.`],
+             almost:['Almost there',`You’re covering your ${fmt(r.wage)} wage, but profit is short of your ${s.profit}% goal.`],
+             noprofit:['Almost there','You’re covering your wage, but you didn’t plan for any profit.'],
+             real:['Real business','You’re paying yourself a fair wage and making a profit on top. That’s a real business.']}[r.verdict];
+  const vClass = {losing:'hobby',even:'hobby',under:'hobby',almost:'break',noprofit:'break',real:'real'}[r.verdict];
+  const fairPay = Math.min(Math.max(r.left,0), r.ownerPay), profitMade = r.left - r.ownerPay;
+  const max = Math.max(r.priceNow, r.priceMin, 1), maxS = Math.max(r.S, r.target, 1);
+  const up = r.priceNow ? Math.round((r.priceMin/r.priceNow - 1)*100) : 0;
+  const bar = (l, v, m, cls='') => `<div class="bar"><div class="row"><span>${l}</span><b>${fu(v)}</b></div><div class="track"><i class="${cls}" style="width:${Math.max(2,v/m*100)}%"></i></div></div>`;
+  const insSkipped = r.skippedList.some(c => c.k==='ins');
+  const planLine = r.planned!==null ? `<p>You planned to pay yourself <b>${fu(D(r.planned))}</b> ${job ? 'per '+u : 'a month'}. After costs, ${job ? 'each '+u+' left' : 'the business left'} <b>${fu(D(r.left))}</b>.</p>` : '';
+  return `<section>
+  <p class="step">Your results${s.what ? ' · ' + esc(s.what) : ''}</p>
+  <h1>${job ? `On a typical ${u}, you charge ${fu(r.priceNow)}. You really make ${fu(D(r.left))}.` : `You brought in ${fmt(r.S)}. You really made ${fmt(r.left)}.`}</h1>
+  <div class="hero">
+    <div class="big main"><span class="lbl">You’re making</span><b>${fmt(r.realHr)}</b><span>an hour, before taxes</span></div>
+    <div class="big"><span class="lbl">You should be making</span><b>${fmt(r.shouldHr)}</b><span>an hour: your ${fmt(r.wage)} wage + ${s.profit}% profit</span></div>
+  </div>
+  <span class="verdict v-${vClass}">${V[0]}</span><p>${V[1]}</p>${planLine}
+  ${s.profit===0 ? `<div class="note warn"><p><b>You set profit at 0%.</b> That means your minimum price only covers your costs and your pay, with nothing extra built in.</p>
+   <p>So when a slow month hits, a tool breaks, supply prices go up or a customer doesn’t pay, it comes straight out of your pay. Profit is also how a business grows: new equipment, a helper, marketing.</p>
+   <p>Even 10% gives you a cushion. ${r.units ? `At 10% profit, your minimum would be <b>${fu(r.priceAt10)} per ${u}</b>.` : ''}</p></div>` : ''}
+  ${goalHtml(r, u)}
+
+  <h2>Your real paycheck${job ? `, per ${u}` : ''}</h2>
+  <table class="stub"><tbody>
+   <tr><td>${job ? 'Your price' : 'Sales last month'}</td><td>${fu(D(r.S))}</td></tr>
+   <tr><td>Materials and supplies</td><td>${fu(-D(r.mat))}</td></tr>
+   ${r.helper ? `<tr><td>Crew pay</td><td>${fu(-D(r.helper))}</td></tr>` : ''}
+   ${r.drive ? `<tr><td>Driving (${r.milesEst ? 'about ' : ''}${Math.round(D(r.miles)).toLocaleString('en-US')} mile${Math.round(D(r.miles))===1?'':'s'}${r.milesEst ? ', estimated' : ''})</td><td>${fu(-D(r.drive))}</td></tr>` : ''}
+   <tr><td>${job ? 'Its share of your monthly costs' : 'Other costs you counted'}</td><td>${fu(-D(r.counted))}</td></tr>
+   <tr class="tot"><td>Money left for you</td><td>${fu(D(r.left))}</td></tr>
+   <tr><td>Set aside for taxes (${s.tax}%)</td><td>${fu(-D(r.taxSet))}</td></tr>
+   <tr class="keep"><td>What you keep</td><td>${fu(D(r.keep))}</td></tr>
+   <tr><td>${job ? 'Time per '+u+'<br><span class="small">Includes its share of your extra hours</span>' : 'Hours you worked'}</td><td>${hrsLbl.replace(' hours','')}</td></tr>
+   <tr><td>You kept per hour, after taxes</td><td>${fmt(r.realHrAfter)}</td></tr>
+  </tbody></table>
+
+  ${r.left > 0 ? `<h2>How your ${fu(D(r.left))} splits up</h2>
+  <div class="split">
+   <div class="sbar"><i class="pay" style="width:${fairPay/r.left*100}%"></i><i class="pro" style="width:${Math.max(0,profitMade)/r.left*100}%"></i></div>
+   <div class="skeys">
+    <div><span class="dot pay"></span><b>${fu(D(fairPay))}</b> pays you<br><span class="small">${hrsLbl} × ${fmt(r.wage)}${r.left < r.ownerPay ? `. You needed ${fu(D(r.ownerPay))}` : ''}</span></div>
+    <div><span class="dot pro"></span><b>${fu(D(Math.max(0,profitMade)))}</b> is profit<br><span class="small">Your goal: ${fu(D(r.profitGoal))}</span></div>
+   </div>
+  </div>` : ''}
+
+  <h2>What you charge vs. what you should</h2>
+  <div class="bars">
+   ${bar(`Your price now, per ${u}`, r.priceNow, max)}
+   ${bar(`Your minimum price, per ${u}`, r.priceMin, max, 'should')}
+   ${job ? '' : bar('Sales last month', r.S, maxS) + bar('Sales you need each month', r.target, maxS, 'should')}
+  </div>
+  <div class="note"><p>${up > 0
+    ? `To pay yourself <b>${fmt(r.wage)} an hour</b> and keep <b>${s.profit}% profit</b>, charge at least <b>${fu(r.priceMin)} per ${u}</b>${sqftJob ? ` (about <b>${fu(r.priceMin/sqftJob)} per square foot</b>, vs. ${fu(r.priceNow/sqftJob)} now)` : ''}. That’s <b>${up}% more</b> than now.`
+    : `You’re charging enough to pay yourself ${fmt(r.wage)} an hour and keep ${s.profit}% profit. Nice work.`}</p></div>
+
+  ${r.units ? `<h2>What’s inside your ${fu(r.priceMin)} minimum</h2>
+  <p class="sub" style="margin-bottom:14px">Every ${u} you sell has to cover all of this.</p>
+  <div class="split">
+   <div class="sbar">${r.parts.map(x => `<i class="c-${x.k}" style="width:${x.v/r.priceMin*100}%"></i>`).join('')}</div>
+   <div class="plist">${r.parts.map(x => `<div class="pi"><span class="dot c-${x.k}"></span><span>${x.n}${x.d ? `<br><span class="small">${x.d}</span>` : ''}</span><b>${fu(x.v)}</b></div>`).join('')}
+    <div class="pi tot"><span></span><span>Minimum per ${u}</span><b>${fu(r.priceMin)}</b></div></div>
+  </div>
+  ${r.fixed > 0 ? `<div class="note"><p><b>Why profit matters:</b> ${fmt(r.fixedRaw)} in ongoing costs leaves your business every month, even if you don’t pour at all.</p>
+   <p>In a working month that comes to <b>${fu(r.fixed/r.units)} per ${u}</b>. In a slow month with half as many ${u}s, each one has to carry <b>${fu(r.slowFixed)}</b>. Profit is what covers the gap, so slow months don’t come out of your pay.</p></div>`
+   : `<div class="note"><p><b>No ongoing costs counted.</b> Most concrete businesses have some, like a truck payment, insurance or equipment. They come out every month, even when there’s no work, and profit is what covers them in slow months.</p></div>`}` : ''}
+
+  ${r.months < 12 && r.fixedRaw > 0 ? `<h2>Plan for winter</h2>
+  <div class="note warn"><p>Your ongoing costs are about <b>${fmt(r.fixedRaw)} a month, all 12 months</b>. You pour about ${r.months} months a year, so each working month has to cover <b>${fmt(r.fixedRaw*r.wf)}</b> of them. That’s already built into your numbers above.</p>
+   <p>Over the ${12 - r.months} slow months, about <b>${fmt(r.fixedRaw*(12 - r.months))}</b> goes out with little coming in. Profit from the busy season is what carries you through, so winter doesn’t come out of your pay.</p></div>` : ''}
+  ${r.skippedList.length ? `<h2>Costs you’re not counting</h2>
+  <p>You left out ${r.skippedList.length} costs most businesses pay: ${r.skippedList.map(c => c.n.toLowerCase()).join('; ')}.</p>
+  <p>At typical amounts (about <b>${fmt(r.skipped)}</b> a month), your real pay drops to <b>${fmt(r.realHr2)} an hour</b>, and your minimum price rises to <b>${fu(r.priceMin2)} per ${u}</b>.</p>
+  ${insSkipped ? '<div class="note"><p><b>About insurance:</b> concrete work carries real risk. General liability insurance is a must, and many customers and general contractors will ask for proof before you start.</p></div>' : ''}
+  <p class="small">Typical amounts are rough estimates for this prototype.</p>` : ''}
+
+  <h2>Think like a business owner</h2>
+  <ul class="les">
+   <li><b>Your time is a cost.</b> ${s.payHow==='left'||s.payHow==='none' ? 'Right now you get paid last, with whatever’s left. A business pays you first, like any worker.' : 'Every hour you work should be paid, like any worker.'}</li>
+   ${r.helper ? '<li><b>Every crew hour is a cost.</b> Price jobs on the hours they really take, not the hours you hope for.</li>' : ''}
+   <li><b>Small costs add up.</b> ${job ? `Your costs come to ${fu(D(r.costs))} per ${u}` : `Your costs were ${fmt(r.costs)} last month`}, ${r.S ? Math.round(r.costs/r.S*100) : 0}% of ${job ? 'your price' : 'what you brought in'}.</li>
+   <li><b>Profit is separate from your pay.</b> It covers slow months, new tools and growth.</li>
+  </ul>
+  <div class="cta"><h2>Want help fixing this?</h2>
+   <p>Book a free 20-minute Profit Check call. We’ll go over your numbers together and talk about what to change first. If a paid service doesn’t make sense for you, I’ll tell you.</p>
+   <a class="go" href="${BOOK_URL || '#book'}">Book my free call</a>${BOOK_URL ? '' : '<p class="small">Prototype: your booking link goes here.</p>'}</div>
+  <div class="nav"><button class="ghost" id="edit">Edit answers</button><button class="ghost" id="restart">Start over</button></div>
+  <p class="small" style="margin-top:28px">Estimates for planning only. Not tax or legal advice.</p>
+  </section>`;
+}
+
+/* ===== RENDER ===== */
+const app = document.getElementById('app'), barEl = document.getElementById('bar');
+const shown = st => !st.show || st.show();
+const txt = v => typeof v==='function' ? v() : v;
+function render(){
+  const n = STEPS.length, vis = STEPS.filter(shown), qn = vis.indexOf(STEPS[i]);
+  barEl.style.width = (i<0 ? 0 : i>=n ? 100 : Math.min(100, qn/vis.length*100)) + '%';
+  if(i < 0){
+    app.innerHTML = `<section class="welcome"><h1>Is your concrete business really paying you?</h1>
+      <p class="sub">Answer about ${vis.length+4} quick questions. See what you really make on a job, and what you should charge.</p>
+      <div class="nav" style="justify-content:flex-start"><button class="go" id="start">Let’s go</button></div>
+      <p class="small" style="margin:18px 0 8px">Or see an example:</p>
+      <div class="nav" style="justify-content:flex-start;margin-top:0"><button class="ghost" data-sample="flat">Flatwork contractor</button><button class="ghost" data-sample="garage">2-car garage floor</button></div>
+      <p class="small">About 5 minutes. Have last month’s numbers handy, or use your best guess.</p></section>`;
+  } else if(i >= n){
+    app.innerHTML = results();
+  } else {
+    const st = STEPS[i];
+    const last = !STEPS.slice(i+1).some(shown);
+    app.innerHTML = `<section><p class="step">Question ${qn+1}${s.mode ? ` of ${vis.length}` : ''}</p><h1>${txt(st.t)}</h1>${st.sub?`<p class="sub">${txt(st.sub)}</p>`:''}
+      ${st.body()}<div class="nav"><button class="ghost" id="back">Back</button><button class="go" id="next" ${st.ok()?'':'disabled'}>${last?'See my results':'Next'}</button></div></section>`;
+  }
+  save();
+}
+// "Price × how many" answers fill in total sales
+const syncSales = () => { if(s.mode==='job') s.jMat = matTotal(); else s.materials = matTotal();
+  if(s.salesHow==='price'){ const q = s.charge==='hour' ? +s.billed : s.charge==='sqft' ? +s.sqftMo : +s.count; s.sales = (+s.price && q) ? +s.price*q : null; }
+  // "Time per job × jobs + extra" answers fill in total hours
+  if(s.mode==='job'){ // one-typical-job answers fill in the monthly numbers the engine uses
+    if(s.charge==='sqft') s.jPrice = (+s.jPsf && +s.jSqft) ? +s.jPsf * +s.jSqft : null;
+    const n = +s.jCount||0, price = s.charge==='hour' ? (+s.jPrice||0)*(+s.jBilled||0) : (+s.jPrice||0), B = batch() ? (+s.jBatch||0) : 1, per = B ? ((+s.jPerH||0) + (+s.jPerM||0)/60)/B : 0;
+    s.count = n||null; s.sales = price && n ? price*n : null; s.hours = per && n ? per*n + (+s.jExtra||0) : null;
+    s.materials = s.jMat===null || !B ? null : (+s.jMat)/B*n; s.hHours = B ? (+s.jHelpH||0)/B*n : 0; s.miles = B ? (+s.jMiles||0)/B*n : 0; return; }
+  if(s.charge!=='hour' && s.hoursHow==='per'){ const per = (+s.perH||0) + (+s.perM||0)/60; s.hours = per && +s.count ? per*(+s.count) + (+s.extra||0) : null; } };
+const go = to => { i = to; render(); window.scrollTo(0,0); };
+const nextI = () => { for(let j=i+1;j<STEPS.length;j++) if(shown(STEPS[j])) return j; return STEPS.length; };
+const prevI = () => { for(let j=i-1;j>=0;j--) if(shown(STEPS[j])) return j; return -1; };
+const updNext = () => { const b = document.getElementById('next'); if(b) b.disabled = !STEPS[i].ok(); };
+const SAMPLES = {flat:{sell:'flat',what:'Example Concrete (sample)',goalHow:'no',charge:'sqft',mode:'job',jBatchHow:'one',jPsf:7,jSqft:600,jCount:5,
+  jPerH:30,jPerM:0,jExtra:25,helper:'yes',jHelpH:60,hRate:22,
+  mats:[{n:'Ready-mix concrete (7 yards)',a:1300},{n:'Rebar and wire mesh',a:200},{n:'Forms and stakes',a:80},{n:'Sealer',a:60},{n:'Dump fees',a:40}],
+  milesHow:'know',jMiles:40,costs:{truck:{on:true,amt:650,per:'mo'},equip:{on:true,amt:400,per:'mo'},phone:{on:true,amt:80,per:'mo'},software:{on:true,amt:60,per:'mo'},
+  ins:{on:true,amt:3000,per:'yr'},wc:{on:true,amt:1800,per:'yr'},auto:{on:true,amt:2400,per:'yr'},mkt:{on:true,amt:150,per:'mo'}},
+  months:'9',payHow:'left',fairRate:40,profit:15,tax:25},
+  /* 24'×24' garage floor (576 sq ft), 4" slab on 4" stone. Material prices: Dec 2026 research midpoints; dump, fuel and compactor per Pour Profit. */
+  garage:{sell:'flat',what:'Sample: 2-car garage floor, 24′ × 24′',goalHow:'no',charge:'sqft',mode:'job',jBatchHow:'one',jPsf:7,jSqft:576,jCount:4,
+  jPerH:24,jPerM:0,jExtra:20,helper:'yes',jHelpH:48,hRate:22,
+  mats:[{n:'Ready-mix, 4,000 psi air-entrained (7.75 yd × $155)',a:1201},{n:'Crushed stone base, 4" (11 tons × $45)',a:495},{n:'Rebar #4, 18" grid (48 sticks)',a:560},
+        {n:'Vapor barrier, 10-mil (10′ × 100′ roll)',a:118},{n:'Rebar chairs and tie wire',a:55},{n:'Isolation joint (8 strips × 10′)',a:47},
+        {n:'Form boards, 2×6×12 (8)',a:100},{n:'Stakes (~32)',a:50},{n:'Cure and seal (5 gal)',a:190},
+        {n:'Dump fees (2 loads × $50)',a:100},{n:'Fuel for equipment and hauling',a:60},{n:'Plate compactor rental (1 day)',a:125}],
+  milesHow:'know',jMiles:30,costs:{truck:{on:true,amt:650,per:'mo'},equip:{on:true,amt:400,per:'mo'},phone:{on:true,amt:80,per:'mo'},software:{on:true,amt:60,per:'mo'},
+  ins:{on:true,amt:3000,per:'yr'},wc:{on:true,amt:1800,per:'yr'},auto:{on:true,amt:2400,per:'yr'},mkt:{on:true,amt:150,per:'mo'}},
+  months:'9',payHow:'left',fairRate:40,profit:15,tax:25}};
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.k){ s[b.dataset.k] = b.dataset.v; syncSales(); render(); return; }
+  if(b.id==='madd'){ s.mats.push({n:'',a:null}); render(); document.getElementById('mn-'+(s.mats.length-1))?.focus(); return; }
+  if(b.dataset.mdel){ s.mats.splice(+b.dataset.mdel,1); if(!s.mats.length) s.mats.push({n:'',a:null}); syncSales(); render(); return; }
+  if(b.dataset.cp){ cost(b.dataset.cp).per = b.dataset.v; render(); return; }
+  if(b.id==='start') go(0);
+  if(b.dataset.sample){ s = Object.assign(blank(), JSON.parse(JSON.stringify(SAMPLES[b.dataset.sample]))); syncSales(); go(STEPS.length); }
+  if(b.id==='next' && STEPS[i].ok()) go(nextI());
+  if(b.id==='back') go(prevI());
+  if(b.id==='edit') go(0);
+  if(b.id==='restart'){ s = blank(); go(-1); }
+});
+app.addEventListener('change', e => {
+  const t = e.target;
+  if(t.dataset.c){ cost(t.dataset.c).on = t.checked; render(); if(t.checked) document.getElementById('ca-'+t.dataset.c)?.focus(); }
+});
+app.addEventListener('input', e => {
+  const t = e.target;
+  if(t.dataset.k){ s[t.dataset.k] = t.type==='text' ? t.value : (t.value==='' ? null : +t.value);
+    if(t.type==='range') document.getElementById('o-'+t.dataset.k).textContent = t.value + '%'; }
+  if(t.dataset.mi){ const m = s.mats[+t.dataset.mi]; if(t.dataset.mf==='n') m.n = t.value; else m.a = t.value==='' ? null : +t.value;
+    const mt = document.getElementById('matTot'); if(mt) mt.textContent = fmt2(matTotal()); }
+  if(t.dataset.ca) cost(t.dataset.ca).amt = t.value==='' ? null : +t.value;
+  syncSales(); const lv = document.getElementById('live');
+  if(lv) lv.innerHTML = pos('sales') ? `That’s about <b>${fmt(s.sales)}</b> last month.` : '';
+  const lj = document.getElementById('liveJ');
+  if(lj) lj.innerHTML = pos('jPrice') ? `That’s about <b>${fmt(s.jPrice)}</b> per job.` : '';
+  const lb = document.getElementById('liveB');
+  if(lb) lb.innerHTML = perItemMin() ? `That’s about <b>${Math.round(perItemMin())} minutes</b> per ${uJ()}.` : '';
+  const lh = document.getElementById('liveH');
+  if(lh) lh.innerHTML = pos('hours') ? `That’s about <b>${Math.round(s.hours)} hours</b> last month.` : '';
+  save(); updNext();
+});
+app.addEventListener('keydown', e => {
+  if(e.key==='Enter' && e.target.dataset.mi){ e.preventDefault();       // Enter in the supplies list: next line, or a new one
+    const j = +e.target.dataset.mi;
+    if(e.target.dataset.mf==='n'){ document.getElementById('ma-'+j)?.focus(); return; }
+    if(j === s.mats.length-1){ s.mats.push({n:'',a:null}); render(); }
+    document.getElementById('mn-'+(j+1))?.focus(); return; }
+  if(e.key==='Enter' && e.target.tagName==='INPUT' && i>=0 && i<STEPS.length && STEPS[i].ok()){ e.preventDefault(); go(nextI()); }
+});
+render();
+}
+</script>
+</body>
+</html>
