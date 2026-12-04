@@ -7,4 +7,4 @@ resources:
 - deployment.yaml
 images:
 - name: ghcr.io/jennpcfo/theconcretecfo-site
-  newTag: "440dd54733da2063ca8be9fecd28c1d0c76abc55"
+  newTag: "cb19530e76f9e7daaea1f61351282c7cf3f7df9a"
