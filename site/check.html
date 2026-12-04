@@ -43,7 +43,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text
 h1,h2,.big b,.brand{font-family:"Red Hat Display",system-ui,sans-serif}
 .top{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
 .top .in{max-width:600px;margin:auto;display:flex;align-items:center;gap:16px}
-.brand{font-weight:900;font-size:18px;white-space:nowrap}
+.brand{font-weight:900;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
+.home{color:#dbe1f2;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.home:hover,.brand:hover{text-decoration:underline}
 .prog{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
 main{max-width:600px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
@@ -152,7 +153,7 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><div class="brand">The Concrete CFO</div><div class="prog" aria-hidden="true"><i id="bar"></i></div></div></header>
+<header class="top"><div class="in"><a class="brand" href="/">The Concrete CFO</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><a class="home" href="/">Home</a></div></header>
 <main id="app"><h1>Loading…</h1></main>
 <script src="/config.js"></script>
 <script src="/t.js"></script>

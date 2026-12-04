@@ -61,6 +61,7 @@ for name in ("index.html", "check.html"):
 index = pages["index.html"]
 check(re.search(r"\[[A-Z][A-Z ]+\]", without_comments(index)) is None, "index.html: no bracketed placeholders showing")
 check('<a href="/privacy">Privacy</a>' in index, "index.html: footer links to /privacy")
+check('<a class="home" href="/">Home</a>' in pages["check.html"], "check.html: a Home link back to the landing page")
 check(index.count('href="/check"') == 4, "index.html: four Find my number links to /check (hero, under the video, steps, footer)")
 check('<source src="/video/get-out-of-bed-cost-v1.mp4" type="video/mp4">' in index and 'kind="captions"' in index,
       "index.html: the video, with captions")
