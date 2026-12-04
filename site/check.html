@@ -80,10 +80,12 @@ label.f{display:block;font-weight:500;margin:18px 0 6px}
 .go{background:var(--mag);color:#fff;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
 .ghost{background:none;border:2px solid var(--line)}
 .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
-.big{background:var(--panel);border-radius:16px;padding:18px 20px}
+.big{background:var(--panel);border-radius:16px;padding:18px 20px;container-type:inline-size;min-width:0}
 .big.main{background:var(--navy);color:#fff}
 .big .lbl{display:block;font-size:14px;opacity:.8}
-.big b{display:block;font-size:clamp(36px,9vw,56px);line-height:1.05;margin:4px 0}
+/* The big number shrinks to fit its box: --n is its character count (set where it is drawn); a character of
+   Red Hat Display bold is at most about 0.6 of the font size wide, and 100cqi is the box's inner width. */
+.big b{display:block;font-size:min(clamp(36px,9vw,56px),calc(100cqi / (var(--n,4) * .6)));line-height:1.05;margin:4px 0;white-space:nowrap}
 .big.main b{color:#ff4d8d}
 .verdict{display:inline-block;font:700 15px "Red Hat Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
 .v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:light-dark(#fff3dd,#3a2a08);color:var(--warn)}
@@ -266,8 +268,8 @@ function results(){
   <p class="step">Your results</p>
   <h1>It costs you ${fmt(r.gob)} just to get out of bed.</h1>
   <div class="hero">
-    <div class="big main"><span class="lbl">Your Get Out of Bed Cost</span><b>${fmt(r.gob)}</b><span>per crew, per working day</span></div>
-    <div class="big"><span class="lbl">Your bills that keep coming</span><b>${fmt(r.yearOH)}</b><span>a year (${fmt(r.monthlyOH)} a month)</span></div>
+    <div class="big main"><span class="lbl">Your Get Out of Bed Cost</span><b style="--n:${fmt(r.gob).length}">${fmt(r.gob)}</b><span>per crew, per working day</span></div>
+    <div class="big"><span class="lbl">Your bills that keep coming</span><b style="--n:${fmt(r.yearOH).length}">${fmt(r.yearOH)}</b><span>a year (${fmt(r.monthlyOH)} a month)</span></div>
   </div>
   <p>That’s what it costs to keep your business open for one day, <b>before</b> concrete, labor, your pay or profit. It comes from ${fmt(r.yearOH)} in yearly bills spread over ${r.days} working days${r.crews>1 ? ` × ${r.crews} crews = ${r.crewDays} crew-days` : ''}.</p>
 
