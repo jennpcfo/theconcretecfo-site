@@ -1,8 +1,8 @@
 """Quick checks on the site files. Run: python3 tests/test_site.py  (standard library only).
 
 What it checks: no request to Google or Facebook unless the pixel is turned on, the booking links
-open in a new tab, no bracketed placeholders show on the landing page, the privacy page is marked
-DRAFT and kept out of search engines, the share image is 1200x630, and every file the pages
+open in a new tab, no bracketed placeholders show on the landing page, the privacy page is final
+(no draft banner or brackets, dated), the Meta Pixel is on without automatic scanning, the share image is 1200x630, and every file the pages
 point to exists.
 """
 
@@ -77,12 +77,13 @@ check("keepalive: true" in check_html and "'/api/lead'" in check_html, "check.ht
 check("localStorage.getItem('gob')" in check_html, "check.html: still saves progress under 'gob'")
 
 privacy = pages["privacy.html"]
-check("DRAFT — owner and legal review required" in privacy, "privacy.html: DRAFT banner")
-check('<meta name="robots" content="noindex">' in privacy, "privacy.html: noindex while a draft")
+check("DRAFT" not in privacy and "[" not in without_comments(privacy).split("<main")[1], "privacy.html: final (approved 2026-12-04): no draft banner, no brackets")
+check("noindex" not in privacy and "Last updated: December 4, 2026" in privacy, "privacy.html: indexable, dated")
 check("<script" not in privacy, "privacy.html: no scripts")
 
 config = read("config.js")
-check(re.search(r'pixelId:\s*""', config) is not None, "config.js: Meta Pixel off (empty pixelId)")
+check(re.search(r'pixelId:\s*"3047858032273185"', config) is not None, "config.js: Meta Pixel on (Jenn, 2026-12-04)")
+check("'autoConfig', false" in read("t.js"), "t.js: pixel without automatic scanning")
 check("connect.facebook.net" in read("t.js"), "t.js: pixel snippet present for when it is turned on")
 
 with open(os.path.join(SITE, "og.png"), "rb") as fh:
