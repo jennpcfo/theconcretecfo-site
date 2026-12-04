@@ -75,6 +75,9 @@
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(W,D,'script',
     'https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
+    /* No automatic button and page scanning: the privacy page promises Meta never gets answers, names, emails or
+       phones, so only PageView, Lead and BookCallClicked go to Meta, and nothing from the form. */
+    W.fbq('set', 'autoConfig', false, pixel);
     W.fbq('init', pixel);
     W.fbq('track', 'PageView');
   } else {
