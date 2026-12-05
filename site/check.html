@@ -130,6 +130,7 @@ table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px sol
 .cta{margin-top:36px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
 .cta h2{margin:0 0 8px;color:#fff}.cta p{margin:0 0 16px}.cta .small{color:#c9d2ea;margin:10px 0 0}
 .cta a.go{display:inline-flex;align-items:center;text-decoration:none;margin-left:0}
+.cta a.oc{display:inline-flex;align-items:center;text-decoration:none;color:#fff;border:2px solid #fff;margin:10px 0 0 0;background:transparent}
 .jt{width:100%;border-collapse:collapse;font-size:16px}
 .jt th{text-align:right;font-size:13px;font-weight:500;color:var(--soft);padding:0 6px 8px;line-height:1.25;vertical-align:bottom}
 .jt th:first-child,.jt td:first-child{text-align:left}
@@ -293,9 +294,9 @@ function results(){
   <div class="note"><p><b>This is a quick estimate.</b> It uses your best guesses, so treat it as a starting point.</p></div>
 
   <div class="cta"><h2>Want your real number?</h2>
-   <p>Book a free 20-minute call. We’ll look at your business together, and I’ll show you how Groundwork pins down your true Get Out of Bed Cost from your real numbers, along with 6 other tools you can put to work right away to make <b>this season</b> more successful:</p>
-   <p class="small" style="color:#c9d2ea">What to pay yourself · Your minimum job price · A yearly sales goal · A simple budget · Costs to cut · A simple bookkeeping system set up from scratch</p>
-   <a class="go" href="${BOOK_URL || '#book'}" target="_blank" rel="noopener" data-cta="results">Book my free call</a>${BOOK_URL ? '' : '<p class="small">Prototype: your booking link goes here.</p>'}</div>
+   ${r.crews >= 3 ? `<p>Book a free 20-minute call. We’ll look at your business together. With three or more crews, you’ve likely outgrown Groundwork, so I’ll show you my Overhead Check: it works from your real profit and loss and your bids, and shows whether your prices cover your overhead, your pay and your profit goal.</p>` : `<p>Book a free 20-minute call. We’ll look at your business together, and I’ll show you how Groundwork pins down your true Get Out of Bed Cost from your real numbers, along with 6 other tools you can put to work right away to make <b>this season</b> more successful:</p>
+   <p class="small" style="color:#c9d2ea">What to pay yourself · Your minimum job price · A yearly sales goal · A simple budget · Costs to cut · A simple bookkeeping system set up from scratch</p>`}
+   <a class="go" href="${BOOK_URL || '#book'}" target="_blank" rel="noopener" data-cta="results">Book my free call</a>${r.crews >= 3 ? ` <a class="ghost oc" href="https://pourprofitcfo.com/#overhead-check" target="_blank" rel="noopener" data-cta="overhead-check">See the Overhead Check</a>` : ''}${BOOK_URL ? '' : '<p class="small">Prototype: your booking link goes here.</p>'}</div>
   <div class="nav"><button class="ghost" id="edit">Edit answers</button><button class="ghost" id="restart">Start over</button></div>
   <p class="small" style="margin-top:28px">Estimates for planning only. Not tax or legal advice.</p>
   </section>`;
