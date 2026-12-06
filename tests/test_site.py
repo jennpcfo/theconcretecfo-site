@@ -62,7 +62,7 @@ index = pages["index.html"]
 check(re.search(r"\[[A-Z][A-Z ]+\]", without_comments(index)) is None, "index.html: no bracketed placeholders showing")
 check('<a href="/privacy">Privacy</a>' in index, "index.html: footer links to /privacy")
 check('<a class="home" href="/">Home</a>' in pages["check.html"], "check.html: a Home link back to the landing page")
-OC = "https://pourprofitcfo.com/#overhead-check"
+OC = "https://pourprofitcfo.com/overhead-check/"
 check("one or two crews" in index and OC in index and 'href="https://pourprofitcfo.com/"' in index,
       "index.html: Groundwork for one or two crews; the crews answer and the footer link to Pour Profit")
 check("r.crews >= 3" in pages["check.html"] and OC in pages["check.html"] and "outgrown Groundwork" in pages["check.html"],
