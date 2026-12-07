@@ -148,6 +148,7 @@ table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px sol
 ul.les{padding-left:20px}ul.les li{margin:8px 0}
 .small{font-size:13px;color:var(--soft)}
 .welcome .go{margin-left:0}
+.welcome .teaser{margin:4px 0 22px}.welcome .teaser span:last-child{display:block;opacity:.85}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.amt{padding-left:0}}
@@ -347,9 +348,11 @@ function render(){
   barEl.style.width = (i<0 ? 0 : Math.min(100, i/n*100)) + '%';
   if(i < 0){
     app.innerHTML = `<section class="welcome"><h1>What does it cost you just to get out of bed?</h1>
-      <p class="sub">Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.</p>
-      <div class="nav" style="justify-content:flex-start"><button class="go" id="start">Find my number</button><button class="ghost" id="sample">See an example</button></div>
-      <p class="small">Have a rough idea of your monthly bills. Best guesses are fine.</p></section>`;
+      <p class="sub">Your truck, insurance and phone bills run every day, even the days you don’t pour.</p>
+      <div class="big main teaser"><span class="lbl">Example: 1 crew, $1,940 a month in bills</span><b style="--n:4">$150</b>
+        <span>a day, before a single yard is poured</span></div>
+      <div class="nav" style="justify-content:flex-start"><button class="go" id="start">Find my number</button><button class="ghost" id="sample">See how it works</button></div>
+      <p class="small">7 short questions, about 2 minutes. No paperwork: best guesses work.</p></section>`;
   } else if(i >= n){
     app.innerHTML = results();
   } else {
