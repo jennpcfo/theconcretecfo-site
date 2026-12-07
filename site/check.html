@@ -364,9 +364,13 @@ function render(){
 }
 const go = to => { const from = i, h = document.getElementById('f-website'); if(h) hp = h.value; i = to; render(); window.scrollTo(0,0); arrived(from, to); };
 const updNext = () => { const b = document.getElementById('next'); if(b) b.disabled = !STEPS[i].ok(); };
-const SAMPLE = {costs:{truck:{on:true,amt:650,per:'mo'},equip:{on:true,amt:400,per:'mo'},phone:{on:true,amt:80,per:'mo'},software:{on:true,amt:60,per:'mo'},
-  ins:{on:true,amt:3000,per:'yr'},wc:{on:true,amt:1800,per:'yr'},auto:{on:true,amt:2400,per:'yr'},mkt:{on:true,amt:150,per:'mo'}},
-  months:'9',dpw:'5',rain:25,holidays:5,office:10,crews:'1',payHow:'yes',pay:60000,payPer:'yr',jobDays:3,name:'Sample',email:'sample@example.com'};
+// The example ("See how it works", and the first screen's $930): a 2-crew business with $12,000 a month of bills
+// (Jenn, 2026-12-07): $144,000 a year over 155 working days and 2 crews = $465 per crew-day, $930 a day.
+const SAMPLE = {costs:{truck:{on:true,amt:2400,per:'mo'},equip:{on:true,amt:1800,per:'mo'},tools:{on:true,amt:300,per:'mo'},
+  yard:{on:true,amt:1500,per:'mo'},util:{on:true,amt:250,per:'mo'},phone:{on:true,amt:250,per:'mo'},software:{on:true,amt:300,per:'mo'},
+  ins:{on:true,amt:14200,per:'yr'},wc:{on:true,amt:9000,per:'yr'},auto:{on:true,amt:12000,per:'yr'},mkt:{on:true,amt:600,per:'mo'},
+  lic:{on:true,amt:2000,per:'yr'},books:{on:true,amt:500,per:'mo'},other:{on:true,amt:1000,per:'mo'}},
+  months:'9',dpw:'5',rain:25,holidays:5,office:10,crews:'2',payHow:'yes',pay:60000,payPer:'yr',jobDays:3,name:'Sample',email:'sample@example.com'};
 
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
