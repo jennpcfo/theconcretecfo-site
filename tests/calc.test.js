@@ -18,7 +18,11 @@ if (!sample) throw new Error('check.html no longer has const SAMPLE');
 const page = new Function(script.slice(from, to) + sample[0] +
   '\nreturn {calc, seasonDays, workDays, blank, SAMPLE, use: v => { s = v; }, fmt};')();
 
-const fresh = over => Object.assign(page.blank(), JSON.parse(JSON.stringify(page.SAMPLE)), over || {});
+// SPEC.md test case 1: the 1-crew business that was the page's example until 2026-12-07 (the arithmetic checks below).
+const CASE1 = {costs:{truck:{on:true,amt:650,per:'mo'},equip:{on:true,amt:400,per:'mo'},phone:{on:true,amt:80,per:'mo'},software:{on:true,amt:60,per:'mo'},
+  ins:{on:true,amt:3000,per:'yr'},wc:{on:true,amt:1800,per:'yr'},auto:{on:true,amt:2400,per:'yr'},mkt:{on:true,amt:150,per:'mo'}},
+  months:'9',dpw:'5',rain:25,holidays:5,office:10,crews:'1',payHow:'yes',pay:60000,payPer:'yr',jobDays:3,name:'Sample',email:'sample@example.com'};
+const fresh = over => Object.assign(page.blank(), JSON.parse(JSON.stringify(CASE1)), over || {});
 const run = state => { page.use(state); return Object.assign({seasonDays: page.seasonDays()}, page.calc(state)); };
 
 let failures = 0;
@@ -59,6 +63,16 @@ r = run(fresh({payHow: 'skip'}));
 eq('yearly pay (0 = only the Get Out of Bed Cost column)', r.payYear, 0);
 eq('winter pay (bills only)', r.winterPay, 0);
 eq('Get Out of Bed Cost unchanged', $(r.gob), '$150');
+
+log('The page\'s example (See how it works, and the first screen\'s $930 and $465)');
+r = run(Object.assign(page.blank(), JSON.parse(JSON.stringify(page.SAMPLE))));
+eq('monthly bills', $(r.monthlyOH), '$12,000');
+eq('working days', r.days, 155);
+eq('crews', r.crews, 2);
+eq('Get Out of Bed Cost (per crew)', $(r.gob), '$465');
+eq('a day for the business ($465 per crew x 2, as the first screen says)', $(Math.round(r.gob) * r.crews), '$930');
+const first = html.match(/class="big main teaser">[\s\S]*?<\/div>/);
+eq('the first screen names the same example', !!first && /2 crews, \$12,000 a month/.test(first[0]) && /\$930/.test(first[0]) && /\$465 per crew/.test(first[0]), true);
 
 if (failures) { log(`${failures} check(s) failed`); if (isNode) process.exit(1); else throw new Error('failed'); }
 log('all calc checks passed');
