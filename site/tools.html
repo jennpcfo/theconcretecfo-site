@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tools for Concrete Contractors | The Concrete CFO</title>
+<meta name="description" content="Free calculators for concrete contractors. Quick answers, best guesses work, nothing to sign up for.">
+<link rel="canonical" href="https://theconcretecfo.com/tools">
+<meta name="theme-color" content="#0b1f4b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Concrete CFO">
+<meta property="og:title" content="Free tools for concrete contractors">
+<meta property="og:description" content="Quick calculators for the money side of concrete. Best guesses work.">
+<meta property="og:url" content="https://theconcretecfo.com/tools">
+<meta property="og:image" content="https://theconcretecfo.com/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts.css">
+<style>
+/* VOICE: plain, warm, direct — a friend who knows money, never a lecture.
+   IDEA: a time clock. Every working day starts with a cost before the first yard is poured.
+   PICTURE: one question at a time, big tap targets; results open on a large "real pay per hour" figure and a pay stub.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the result. Red Hat Display + Red Hat Text.
+   LAYOUT: one calm column, max 600px, progress bar in the top band; stacks the same on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5a80,#a9b4d0);
+ --line:light-dark(#dbe1ee,#22305a);--panel:light-dark(#f3f5fa,#0f1d44);--navy:#0b1f4b;--mag:#e0115f;
+ --mag-soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0a7a4b,#4fd69a);--warn:light-dark(#a15c00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big b,.brand{font-family:"Red Hat Display",system-ui,sans-serif}
+.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
+.top .in{max-width:600px;margin:auto;display:flex;align-items:center;gap:16px}
+.brand{font-weight:900;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
+.home{color:#dbe1f2;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.home:hover,.brand:hover{text-decoration:underline}
+.prog{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
+main{max-width:600px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
+.step{color:var(--soft);font-size:14px;font-weight:500;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,42px);line-height:1.08;margin:0 0 10px;text-wrap:balance;font-weight:700}
+h2{font-size:22px;line-height:1.2;margin:36px 0 12px}
+.sub{color:var(--soft);margin:0 0 24px}
+.choices{display:grid;gap:10px;margin:8px 0 20px}
+button{font:inherit;cursor:pointer;color:inherit}
+.ch{min-height:56px;text-align:left;padding:14px 18px;border:2px solid var(--line);border-radius:14px;background:var(--bg);font-weight:500}
+.ch:hover{border-color:var(--soft)}.ch.sel{border-color:var(--mag);background:var(--mag-soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+label.f{display:block;font-weight:500;margin:18px 0 6px}
+.box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.box:focus-within{border-color:var(--mag)}
+.box span{color:var(--soft);font-weight:700}
+.box input{flex:1;border:0;background:none;color:var(--ink);font:500 20px "Red Hat Text",sans-serif;padding:14px 8px;outline:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hint{color:var(--soft);font-size:14px;margin:6px 0 0}
+.cost{border:2px solid var(--line);border-radius:12px;padding:4px 14px;margin:8px 0}
+.cost.on{border-color:var(--mag)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer;font-weight:500}
+.chk input{width:22px;height:22px;accent-color:var(--mag);flex:none}
+.amt{display:flex;gap:8px;align-items:center;padding:0 0 12px 34px;flex-wrap:wrap}
+.amt .box{flex:1;min-width:140px}.amt .box input{font-size:18px;padding:10px 6px}
+.per{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.per button{border:0;background:none;padding:10px 14px;min-height:44px;font-size:15px}
+.per button.sel{background:var(--navy);color:#fff}
+.slide{display:flex;align-items:center;gap:18px;margin:20px 0}
+.slide output{font:700 40px "Red Hat Display",sans-serif;color:var(--mag);min-width:3.2ch}
+.slide input{flex:1;accent-color:var(--mag);height:44px}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
+.go,.ghost{min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
+.go{background:var(--mag);color:#fff;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
+.ghost{background:none;border:2px solid var(--line)}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.big{background:var(--panel);border-radius:16px;padding:18px 20px;container-type:inline-size;min-width:0}
+.big.main{background:var(--navy);color:#fff}
+.big .lbl{display:block;font-size:14px;opacity:.8}
+/* The big number shrinks to fit its box: --n is its character count (set where it is drawn); a character of
+   Red Hat Display bold is at most about 0.6 of the font size wide, and 100cqi is the box's inner width. */
+.big b{display:block;font-size:min(clamp(36px,9vw,56px),calc(100cqi / (var(--n,4) * .6)));line-height:1.05;margin:4px 0;white-space:nowrap}
+.big.main b{color:#ff4d8d}
+.verdict{display:inline-block;font:700 15px "Red Hat Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
+.v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:light-dark(#fff3dd,#3a2a08);color:var(--warn)}
+.v-real{background:light-dark(#e2f6ec,#0b3324);color:var(--ok)}
+table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px solid var(--ink)}
+.stub td{padding:10px 4px;border-bottom:1px dashed var(--line)}
+.stub td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stub tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.stub tr.keep td{font-weight:700;color:var(--mag);font-size:18px}
+.bars{display:grid;gap:14px}
+.bar .row{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.bar .row b{white-space:nowrap}
+.track{height:14px;background:var(--panel);border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:8px;background:var(--soft)}
+.track i.should{background:var(--mag)}
+.split{background:var(--panel);border-radius:16px;padding:18px 20px}
+.sbar{display:flex;height:22px;border-radius:11px;overflow:hidden;background:var(--line)}
+.sbar i.pay,.dot.pay{background:var(--navy)}.sbar i.pro,.dot.pro{background:var(--mag)}
+:root[data-theme=dark] .sbar i.pay,:root[data-theme=dark] .dot.pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar i.pay,:root:not([data-theme=light]) .dot.pay{background:#8fa3d9}}
+.skeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;line-height:1.4}
+.skeys b{font:700 22px "Red Hat Display",sans-serif}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:2px}
+.plist{margin-top:14px;display:grid;gap:2px}
+.pi{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.35}
+.pi b{white-space:nowrap;font-variant-numeric:tabular-nums}.pi .dot{margin-top:5px}
+.pi.tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}.pi.tot b{color:var(--mag);font-size:20px}
+.c-fixed{background:#f5a623}.c-mat{background:#7d8bb3}.c-help{background:#5fa8d3}.c-drive{background:#9b7ede}.c-fees{background:#b8c0d6}
+.c-pay{background:var(--navy)}.c-profit{background:var(--mag)}
+:root[data-theme=dark] .c-pay{background:#8fa3d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c-pay{background:#8fa3d9}}
+.mlist{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
+.mhead{font-size:13px;color:var(--soft);font-weight:500;padding-bottom:6px}
+.mrow{margin-bottom:8px}.mrow .box input{font-size:17px;padding:10px 4px}
+.mname{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 17px "Red Hat Text",sans-serif;padding:12px;width:100%}
+.mname:focus{border-color:var(--mag);outline:0}
+.mx{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--soft);border-radius:10px}.mx:hover{background:var(--panel)}.mx:disabled{opacity:.25}
+.madd{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
+.mtot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}.mtot b{color:var(--mag);font-size:20px}
+.cta{margin-top:36px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
+.cta h2{margin:0 0 8px;color:#fff}.cta p{margin:0 0 16px}.cta .small{color:#c9d2ea;margin:10px 0 0}
+.cta a.go{display:inline-flex;align-items:center;text-decoration:none;margin-left:0}
+.cta a.oc{display:inline-flex;align-items:center;text-decoration:none;color:#fff;border:2px solid #fff;margin:10px 0 0 0;background:transparent}
+.jt{width:100%;border-collapse:collapse;font-size:16px}
+.jt th{text-align:right;font-size:13px;font-weight:500;color:var(--soft);padding:0 6px 8px;line-height:1.25;vertical-align:bottom}
+.jt th:first-child,.jt td:first-child{text-align:left}
+.jt td{text-align:right;padding:10px 6px;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.jt td:first-child{font-weight:500;white-space:normal}
+.jt td.tot{color:var(--mag)}
+.jt tr.mine td{border-top:2px solid var(--ink);vertical-align:bottom}
+.box.jd{max-width:130px;margin-top:4px}.box.jd input{font-size:17px;padding:8px 4px;min-height:40px}
+.before{margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.45}
+.before b{color:#ffb547}
+@media(max-width:480px){.jt{font-size:14px}.jt td,.jt th{padding-inline:3px}}
+.note{background:var(--panel);border-radius:14px;padding:16px 18px;margin-top:14px}
+.note p{margin:6px 0}
+.note.warn{background:light-dark(#fff3dd,#3a2a08);border-left:4px solid var(--warn)}
+ul.les{padding-left:20px}ul.les li{margin:8px 0}
+.small{font-size:13px;color:var(--soft)}
+.welcome .go{margin-left:0}
+.welcome .teaser{margin:4px 0 22px}.welcome .teaser span:last-child{display:block;opacity:.85}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.amt{padding-left:0}}
+.tl{display:flex;flex-direction:column;gap:14px;margin:26px 0}
+.tl a{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.tl a:hover{border-color:var(--mag)}
+.tl b{display:block;font-family:"Red Hat Display",system-ui,sans-serif;font-size:21px;margin:0 0 4px}
+.tl span{display:block;color:var(--soft);font-size:16px}
+.tl em{display:inline-block;font-style:normal;font-weight:700;color:var(--mag);margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="/">The Concrete CFO</a><a class="home" href="/" style="margin-left:auto">Home</a></div></header>
+<main id="app">
+<section>
+  <h1>Free tools for concrete contractors</h1>
+  <p class="sub">Quick calculators for the money side of concrete. Best guesses work, and there’s nothing to sign up for.</p>
+  <div class="tl">
+    <a href="/check"><b>Get Out of Bed Cost</b><span>What your truck, insurance and phone bills cost you every day, even the days you don’t pour. 7 short questions.</span><em>About 2 minutes →</em></a>
+    <a href="/late-truck"><b>Late Truck Cost</b><span>What it costs you when your crew stands around waiting on the ready-mix.</span><em>About 30 seconds →</em></a>
+  </div>
+  <p class="small">Estimates for planning only. Not tax or legal advice.</p>
+</section>
+</main>
+<script src="/config.js"></script>
+<script src="/t.js"></script>
+</body>
+</html>
