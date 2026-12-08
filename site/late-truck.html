@@ -199,7 +199,7 @@ function draw(){
   out.innerHTML = `<div class="hero">
       <div class="big main"><span class="lbl">This wait cost you</span><b style="--n:${fmt(wait).length}">${fmt(wait)}</b><span>${s.crew} people standing around for ${s.late === 0.5 ? '30 minutes' : s.late + (s.late === 1 ? ' hour' : ' hours')}</span></div>
       <div class="big"><span class="lbl">Every hour your crew waits</span><b style="--n:${fmt(perHour).length}">${fmt(perHour)}</b><span>pay, payroll taxes and comp</span></div></div>
-    ${season ? `<p>That happens ${s.often === 1 ? 'about once a month' : s.often === 2 ? 'twice a month' : 'about every week'}. Over an ${SEASON_MONTHS}-month pouring season, late trucks cost you about <b>${fmt(season)}</b>, before you lose a single job to the schedule.</p>` : ''}
+    ${season ? `<p>That happens ${s.often === 1 ? 'about once a month' : s.often === 2 ? 'twice a month' : 'about every week'}. Over an ${SEASON_MONTHS}-month pouring season, late trucks cost you about <b>${fmt(season)}</b>, and that’s just the paychecks.</p>` : ''}
     <div class="lt-tips"><h2>Ways contractors stop eating this</h2><ul>
       <li>Ask for the first truck of the day on bigger pours.</li>
       <li>Put a standby charge in your contract after the first 30 minutes of waiting.</li>
