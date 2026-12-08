@@ -33,7 +33,7 @@ def without_comments(html):
     return re.sub(r"<!--.*?-->", "", html, flags=re.S)
 
 
-pages = {name: read(name) for name in ("index.html", "check.html", "privacy.html")}
+pages = {name: read(name) for name in ("index.html", "check.html", "privacy.html", "tools.html", "late-truck.html")}
 
 for name, html in pages.items():
     check("fonts.googleapis" not in html and "gstatic" not in html, f"{name}: no Google Fonts")
@@ -41,7 +41,7 @@ for name, html in pages.items():
     check(re.search(r'src="https?://', html) is None, f"{name}: no scripts or images from other sites")
     # Every local file the page points to exists.
     for ref in re.findall(r'(?:href|src)="(/[^"?#]*)"', html):
-        if ref in ("/", "/check", "/privacy"):
+        if ref in ("/", "/check", "/privacy", "/tools", "/late-truck"):
             continue
         check(os.path.exists(os.path.join(SITE, ref.lstrip("/"))), f"{name}: {ref} exists")
 
@@ -62,6 +62,18 @@ index = pages["index.html"]
 check(re.search(r"\[[A-Z][A-Z ]+\]", without_comments(index)) is None, "index.html: no bracketed placeholders showing")
 check('<a href="/privacy">Privacy</a>' in index, "index.html: footer links to /privacy")
 check('<a class="home" href="/">Home</a>' in pages["check.html"], "check.html: a Home link back to the landing page")
+# Free tools (2026-12-08): a header link on the home page, a page listing every calculator, and the Late Truck Cost.
+check('<a href="/tools"' in index, "index.html: Free tools link in the header")
+tools = pages["tools.html"]
+for path in ("/check", "/late-truck"):
+    check(f'<a href="{path}">' in tools, f"tools.html: lists {path}")
+late = pages["late-truck.html"]
+check("fetch(" not in late and "localStorage" not in late, "late-truck.html: nothing sent or kept, the numbers stay on the page")
+check("s.crew * wage * (1 + s.burden)" in late and "SEASON_MONTHS = 8" in late, "late-truck.html: crew x pay x (1 + taxes and comp), 8-month season")
+check('href="/check"' in late and 'href="/tools"' in late, "late-truck.html: points to the free check and the tools list")
+for name in ("tools.html", "late-truck.html"):
+    check('<script src="/t.js"></script>' in pages[name] and '<script src="/config.js"></script>' in pages[name], f"{name}: usage counts")
+    check('<link rel="canonical"' in pages[name] and 'og:image" content="https://theconcretecfo.com/og.png"' in pages[name], f"{name}: canonical and share image tags")
 OC = "https://pourprofitcfo.com/overhead-check/"
 check("one or two crews" in index and OC in index and 'href="https://pourprofitcfo.com/"' in index,
       "index.html: Groundwork for one or two crews; the crews answer and the footer link to Pour Profit")
