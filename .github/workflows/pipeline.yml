@@ -13,5 +13,5 @@ jobs:
     uses: jennpcfo/ci/.github/workflows/app.yml@d5f0dccd63ae7bf723090e59f827df60ac68a9f3 # v1
     with:
       image: ghcr.io/jennpcfo/theconcretecfo-site
-      smoke_paths: "/ /check /privacy /tools /late-truck /groundwork /og.png /jennifer-headshot.jpg /favicon.svg /favicon.ico /fonts.css /fonts/big-shoulders-display-1.woff2 /fonts/public-sans-1.woff2 /fonts/ibm-plex-mono-2.woff2 /emblem-128.png /config.js /t.js /video/get-out-of-bed-cost-v1.mp4 /video/get-out-of-bed-cost-v1.vtt /video/get-out-of-bed-cost-poster-v1.jpg"
+      smoke_paths: "/ /check /privacy /tools /late-truck /groundwork /og.png /jennifer-headshot.jpg /favicon.svg /favicon.ico /fonts.css /fonts/big-shoulders-display-1.woff2 /fonts/public-sans-1.woff2 /fonts/ibm-plex-mono-2.woff2 /emblem-128.png /config.js /t.js /video/get-out-of-bed-cost-v2.mp4 /video/get-out-of-bed-cost-v2.vtt /video/get-out-of-bed-cost-poster-v2.jpg"
       test_command: "python3 tests/test_site.py && node tests/calc.test.js"
