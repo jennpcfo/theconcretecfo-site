@@ -152,10 +152,13 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 .lt-tips{background:var(--panel);border-radius:16px;padding:16px 20px;margin:22px 0}.lt-tips h2{margin:0 0 8px;font-size:19px}.lt-tips ul{margin:0;padding-left:20px}
 .lt-cta{background:var(--navy);color:#fff;border-radius:16px;padding:20px;margin:26px 0}.lt-cta h2{color:#fff;margin:0 0 8px}.lt-cta p{margin:0 0 14px;color:#dbe1f2}
 .lt-cta a.go{display:inline-flex;align-items:center;text-decoration:none}
+.gw{background:var(--navy);color:#fff;border-radius:16px;padding:22px 20px;margin:28px 0}.gw .eb{color:#ffb547;font-weight:700;font-size:15px}
+.gw h2{color:#fff;margin:6px 0 8px}.gw p{margin:0 0 14px;color:#dbe1f2}.gw a.go{display:inline-flex;align-items:center;text-decoration:none;margin:0 14px 10px 0}
+.gw a.more{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="/">The Concrete CFO</a><a class="home" href="/tools" style="margin-left:auto">Free tools</a><a class="home" href="/">Home</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="/">The Concrete CFO</a><a class="home" href="/groundwork" style="margin-left:auto">Groundwork</a><a class="home" href="/tools">Free tools</a><a class="home" href="/">Home</a></div></header>
 <main id="app">
 <section>
   <h1>What does a late concrete truck cost you?</h1>
@@ -214,7 +217,10 @@ function draw(){
       <li>Have prep work ready (forms, base, rebar) the crew can do while they wait.</li></ul></div>
     <div class="lt-cta"><h2>Late trucks are one cost. Your bills are another.</h2>
       <p>Your truck, insurance and phone bills run every day, even when the crew is standing around. Find out what that costs you.</p>
-      <a class="go" href="/check">Find my Get Out of Bed Cost</a></div>`;
+      <a class="go" href="/check">Find my Get Out of Bed Cost</a></div>
+    <div class="gw"><span class="eb">Our main service</span><h2>Want your real numbers, not guesses?</h2>
+    <p>That’s Groundwork. I use your bank and card statements to work out what your business really costs to run, what to charge on every job, and what to pay yourself. For owner-operators with one or two crews. In and out in 1 week, no bookkeeping cleanup first.</p>
+    <a class="go" href="https://calendar.app.google/cr1Dg2MzEfuiEjfXA" target="_blank" rel="noopener" data-cta="late-truck-groundwork">Book a free 20-minute call</a><a class="more" href="/groundwork">How it works →</a></div>`;
 }
 document.addEventListener('click', e => { const b = e.target.closest('.lt-row .ch'); if(!b) return; const k = b.closest('.lt-row').dataset.k; s[k] = parseFloat(b.dataset.v); draw(); });
 wageEl.addEventListener('input', draw);
