@@ -1,4 +1,6 @@
-Copyright 2024 The Red Hat Project Authors (https://github.com/RedHatOfficial/RedHatFont)
+Big Shoulders Display: Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+Public Sans: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
+IBM Plex Mono: Copyright 2017 IBM Corp. with Reserved Font Name "Plex"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

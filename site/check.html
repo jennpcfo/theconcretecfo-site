@@ -6,7 +6,7 @@
 <title>Get Out of Bed Cost</title>
 <meta name="description" content="Before you pour a single yard, your business is already spending money. Find your daily number in about 2 minutes.">
 <link rel="canonical" href="https://theconcretecfo.com/check">
-<meta name="theme-color" content="#0b1f4b">
+<meta name="theme-color" content="#080909">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Concrete CFO">
 <meta property="og:title" content="What does it cost you just to get out of bed?">
@@ -24,8 +24,8 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/public-sans-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/big-shoulders-display-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts.css">
 <style>
 /* VOICE: plain, warm, direct — a friend who knows money, never a lecture.
@@ -33,18 +33,18 @@
    PICTURE: one question at a time, big tap targets; results open on a large "real pay per hour" figure and a pay stub.
    COLOUR and TYPE: oxford blue band, white panels, magenta for the result. Red Hat Display + Red Hat Text.
    LAYOUT: one calm column, max 600px, progress bar in the top band; stacks the same on phones. */
-:root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--soft:light-dark(#4a5a80,#a9b4d0);
- --line:light-dark(#dbe1ee,#22305a);--panel:light-dark(#f3f5fa,#0f1d44);--navy:#0b1f4b;--mag:#e0115f;
- --mag-soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0a7a4b,#4fd69a);--warn:light-dark(#a15c00,#ffb547)}
+:root{color-scheme:dark;
+ --bg:#080909;--ink:#f1f1ec;--soft:#b9bbb5;
+ --line:#353938;--panel:#161919;--navy:#111313;--mag:#e0a51e;
+ --mag-soft:#34270c;--ok:#8fd19e;--warn:#ffd35f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big b,.brand{font-family:"Red Hat Display",system-ui,sans-serif}
-.top{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big b,.brand{font-family:"Big Shoulders Display",system-ui,sans-serif}
+.top{background:var(--navy);color:#f1f1ec;padding:14px max(5vw,16px)}
 .top .in{max-width:600px;margin:auto;display:flex;align-items:center;gap:16px}
-.brand{font-weight:900;font-size:18px;white-space:nowrap;color:#fff;text-decoration:none}
-.home{color:#dbe1f2;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.home:hover,.brand:hover{text-decoration:underline}
+.brand{font-weight:900;font-size:18px;white-space:nowrap;color:#f1f1ec;text-decoration:none}
+.home{color:#b9bbb5;font-size:15px;font-weight:600;white-space:nowrap;text-decoration:none}.home:hover,.brand:hover{text-decoration:underline}
 .prog{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:8px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--mag);transition:width .3s}
 main{max-width:600px;margin:auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 64px}
@@ -61,7 +61,7 @@ label.f{display:block;font-weight:500;margin:18px 0 6px}
 .box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
 .box:focus-within{border-color:var(--mag)}
 .box span{color:var(--soft);font-weight:700}
-.box input{flex:1;border:0;background:none;color:var(--ink);font:500 20px "Red Hat Text",sans-serif;padding:14px 8px;outline:0}
+.box input{flex:1;border:0;background:none;color:var(--ink);font:500 20px "Public Sans",sans-serif;padding:14px 8px;outline:0}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .hint{color:var(--soft);font-size:14px;margin:6px 0 0}
 .cost{border:2px solid var(--line);border-radius:12px;padding:4px 14px;margin:8px 0}
@@ -72,25 +72,25 @@ label.f{display:block;font-weight:500;margin:18px 0 6px}
 .amt .box{flex:1;min-width:140px}.amt .box input{font-size:18px;padding:10px 6px}
 .per{display:flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
 .per button{border:0;background:none;padding:10px 14px;min-height:44px;font-size:15px}
-.per button.sel{background:var(--navy);color:#fff}
+.per button.sel{background:var(--navy);color:#f1f1ec}
 .slide{display:flex;align-items:center;gap:18px;margin:20px 0}
-.slide output{font:700 40px "Red Hat Display",sans-serif;color:var(--mag);min-width:3.2ch}
+.slide output{font:700 40px "Big Shoulders Display",sans-serif;color:var(--mag);min-width:3.2ch}
 .slide input{flex:1;accent-color:var(--mag);height:44px}
 .nav{display:flex;gap:12px;justify-content:space-between;margin-top:32px;flex-wrap:wrap}
 .go,.ghost{min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:17px}
-.go{background:var(--mag);color:#fff;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
+.go{background:var(--mag);color:#f1f1ec;border:0;margin-left:auto}.go:disabled{opacity:.35;cursor:default}
 .ghost{background:none;border:2px solid var(--line)}
 .hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
 .big{background:var(--panel);border-radius:16px;padding:18px 20px;container-type:inline-size;min-width:0}
-.big.main{background:var(--navy);color:#fff}
+.big.main{background:var(--navy);color:#f1f1ec}
 .big .lbl{display:block;font-size:14px;opacity:.8}
 /* The big number shrinks to fit its box: --n is its character count (set where it is drawn); a character of
    Red Hat Display bold is at most about 0.6 of the font size wide, and 100cqi is the box's inner width. */
 .big b{display:block;font-size:min(clamp(36px,9vw,56px),calc(100cqi / (var(--n,4) * .6)));line-height:1.05;margin:4px 0;white-space:nowrap}
-.big.main b{color:#ff4d8d}
-.verdict{display:inline-block;font:700 15px "Red Hat Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
-.v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:light-dark(#fff3dd,#3a2a08);color:var(--warn)}
-.v-real{background:light-dark(#e2f6ec,#0b3324);color:var(--ok)}
+.big.main b{color:#ffd35f}
+.verdict{display:inline-block;font:700 15px "Big Shoulders Display",sans-serif;padding:8px 16px;border-radius:999px;margin:4px 0 8px}
+.v-hobby{background:var(--mag-soft);color:var(--mag)}.v-break{background:#34270c;color:var(--warn)}
+.v-real{background:#13251a;color:var(--ok)}
 table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px solid var(--ink)}
 .stub td{padding:10px 4px;border-bottom:1px dashed var(--line)}
 .stub td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -108,7 +108,7 @@ table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px sol
 :root[data-theme=dark] .sbar i.pay,:root[data-theme=dark] .dot.pay{background:#8fa3d9}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar i.pay,:root:not([data-theme=light]) .dot.pay{background:#8fa3d9}}
 .skeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;line-height:1.4}
-.skeys b{font:700 22px "Red Hat Display",sans-serif}
+.skeys b{font:700 22px "Big Shoulders Display",sans-serif}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:2px}
 .plist{margin-top:14px;display:grid;gap:2px}
 .pi{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.35}
@@ -122,15 +122,15 @@ table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px sol
 .mhead,.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 44px;gap:8px;align-items:center}
 .mhead{font-size:13px;color:var(--soft);font-weight:500;padding-bottom:6px}
 .mrow{margin-bottom:8px}.mrow .box input{font-size:17px;padding:10px 4px}
-.mname{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 17px "Red Hat Text",sans-serif;padding:12px;width:100%}
+.mname{border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:500 17px "Public Sans",sans-serif;padding:12px;width:100%}
 .mname:focus{border-color:var(--mag);outline:0}
 .mx{width:44px;height:44px;border:0;background:none;font-size:24px;color:var(--soft);border-radius:10px}.mx:hover{background:var(--panel)}.mx:disabled{opacity:.25}
 .madd{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
 .mtot{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:10px;font-weight:700}.mtot b{color:var(--mag);font-size:20px}
-.cta{margin-top:36px;background:var(--navy);color:#fff;border-radius:18px;padding:24px 22px}
-.cta h2{margin:0 0 8px;color:#fff}.cta p{margin:0 0 16px}.cta .small{color:#c9d2ea;margin:10px 0 0}
+.cta{margin-top:36px;background:var(--navy);color:#f1f1ec;border-radius:18px;padding:24px 22px}
+.cta h2{margin:0 0 8px;color:#f1f1ec}.cta p{margin:0 0 16px}.cta .small{color:#b9bbb5;margin:10px 0 0}
 .cta a.go{display:inline-flex;align-items:center;text-decoration:none;margin-left:0}
-.cta a.oc{display:inline-flex;align-items:center;text-decoration:none;color:#fff;border:2px solid #fff;margin:10px 0 0 0;background:transparent}
+.cta a.oc{display:inline-flex;align-items:center;text-decoration:none;color:#f1f1ec;border:2px solid #b9bbb5;margin:10px 0 0 0;background:transparent}
 .jt{width:100%;border-collapse:collapse;font-size:16px}
 .jt th{text-align:right;font-size:13px;font-weight:500;color:var(--soft);padding:0 6px 8px;line-height:1.25;vertical-align:bottom}
 .jt th:first-child,.jt td:first-child{text-align:left}
@@ -139,12 +139,12 @@ table.stub{width:100%;border-collapse:collapse;font-size:16px;border-top:3px sol
 .jt td.tot{color:var(--mag)}
 .jt tr.mine td{border-top:2px solid var(--ink);vertical-align:bottom}
 .box.jd{max-width:130px;margin-top:4px}.box.jd input{font-size:17px;padding:8px 4px;min-height:40px}
-.before{margin-top:14px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.45}
-.before b{color:#ffb547}
+.before{margin-top:14px;background:var(--navy);color:#f1f1ec;border-radius:14px;padding:14px 18px;font-size:17px;line-height:1.45}
+.before b{color:#ffd35f}
 @media(max-width:480px){.jt{font-size:14px}.jt td,.jt th{padding-inline:3px}}
 .note{background:var(--panel);border-radius:14px;padding:16px 18px;margin-top:14px}
 .note p{margin:6px 0}
-.note.warn{background:light-dark(#fff3dd,#3a2a08);border-left:4px solid var(--warn)}
+.note.warn{background:#34270c;border-left:4px solid var(--warn)}
 ul.les{padding-left:20px}ul.les li{margin:8px 0}
 .small{font-size:13px;color:var(--soft)}
 .welcome .go{margin-left:0}
@@ -152,10 +152,25 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.amt{padding-left:0}}
+
+/* Pour Profit look (2026-12-09): headings in Big Shoulders, gold buttons with dark lettering, dark panels outlined */
+h1,h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.012em;font-weight:900}
+h1{line-height:1}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:"Big Shoulders Display",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.brand img{width:34px;height:34px}
+.top{background:rgba(8,9,9,.96);border-bottom:1px solid var(--line)}
+.home{color:var(--soft)}
+.go{background:linear-gradient(180deg,#ffd35f,#e0a51e);color:#12110c}
+.big.main,.cta,.before,.gw{border:1px solid var(--line)}
+.big.main{background:#161919}
+.per button.sel{background:var(--mag);color:#12110c}
+.sbar i.pay,.dot.pay,.c-pay{background:#d9d9d2 !important}
+.c-fixed{background:#f2948a}.c-mat{background:#8a8e8b}.c-help{background:#8bbcff}.c-drive{background:#b79cf0}.c-fees{background:#5c615e}
+.v-break{background:#34270c}.v-real{background:#13251a}.note.warn{background:#34270c}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="/">The Concrete CFO</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><a class="home" href="/">Home</a></div></header>
+<header class="top"><div class="in"><a class="brand" href="/"><img src="/emblem-128.png" alt="" width="34" height="34">The Concrete CFO</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><a class="home" href="/">Home</a></div></header>
 <main id="app"><h1>Loading…</h1></main>
 <script src="/config.js"></script>
 <script src="/t.js"></script>
@@ -296,7 +311,7 @@ function results(){
 
   <div class="cta"><h2>Want your real number?</h2>
    ${r.crews >= 3 ? `<p>Book a free 20-minute call. We’ll look at your business together. With three or more crews, you’ve likely outgrown Groundwork, so I’ll show you my Overhead Check: it works from your real profit and loss and your bids, and shows whether your prices cover your overhead, your pay and your profit goal.</p>` : `<p>Book a free 20-minute call. We’ll look at your business together, and I’ll show you how Groundwork pins down your true Get Out of Bed Cost from your real numbers, along with 6 other tools you can put to work right away to make <b>this season</b> more successful:</p>
-   <p class="small" style="color:#c9d2ea">What to pay yourself · Your minimum job price · A yearly sales goal · A simple budget · Costs to cut · A simple bookkeeping system set up from scratch</p>`}
+   <p class="small" style="color:#b9bbb5">What to pay yourself · Your minimum job price · A yearly sales goal · A simple budget · Costs to cut · A simple bookkeeping system set up from scratch</p>`}
    <a class="go" href="${BOOK_URL || '#book'}" target="_blank" rel="noopener" data-cta="results">Book my free call</a>${r.crews >= 3 ? ` <a class="ghost oc" href="https://pourprofitcfo.com/overhead-check/" target="_blank" rel="noopener" data-cta="overhead-check">See the Overhead Check</a>` : ''}${BOOK_URL ? '' : '<p class="small">Prototype: your booking link goes here.</p>'}</div>
   <div class="nav"><button class="ghost" id="edit">Edit answers</button><button class="ghost" id="restart">Start over</button></div>
   <p class="small" style="margin-top:28px">Estimates for planning only. Not tax or legal advice.</p>

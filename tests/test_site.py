@@ -114,7 +114,7 @@ with open(os.path.join(SITE, "og.png"), "rb") as fh:
     head = fh.read(24)
 check(head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == (1200, 630), "og.png: 1200x630 PNG")
 
-for f in ("fonts/red-hat-display.woff2", "fonts/red-hat-text.woff2", "fonts/OFL.txt"):
+for f in ("fonts/big-shoulders-display-1.woff2", "fonts/public-sans-1.woff2", "fonts/ibm-plex-mono-2.woff2", "fonts/OFL.txt", "emblem-128.png"):
     check(os.path.exists(os.path.join(SITE, f)), f"{f} exists")
 
 if failures:
