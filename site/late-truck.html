@@ -147,6 +147,7 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 .lt-q{margin:26px 0 0}.lt-q label.f{margin-top:0}
 .lt-row{display:flex;flex-wrap:wrap;gap:8px}.lt-row .ch{min-height:48px;padding:10px 16px;flex:0 0 auto}
 .lt-money{display:flex;align-items:center;gap:8px;max-width:220px}.lt-money input{font:inherit;font-size:20px;width:100%;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.lt-show{margin:30px 0 0}.lt-show .go{margin-left:0}.lt-miss{color:var(--mag);font-weight:700;margin:10px 0 0;min-height:1em}
 .lt-out{margin:30px 0 0}.lt-out .hero{margin:12px 0}
 .lt-tips{background:var(--panel);border-radius:16px;padding:16px 20px;margin:22px 0}.lt-tips h2{margin:0 0 8px;font-size:19px}.lt-tips ul{margin:0;padding-left:20px}
 .lt-cta{background:var(--navy);color:#fff;border-radius:16px;padding:20px;margin:26px 0}.lt-cta h2{color:#fff;margin:0 0 8px}.lt-cta p{margin:0 0 14px;color:#dbe1f2}
@@ -164,7 +165,8 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
     <div class="lt-row" data-k="crew"><button class="ch" data-v="3">3</button><button class="ch" data-v="4">4</button><button class="ch" data-v="5">5</button><button class="ch" data-v="6">6</button><button class="ch" data-v="7">7</button><button class="ch" data-v="8">8+</button></div></div>
 
   <div class="lt-q"><label class="f" for="wage">Their average pay, per hour</label>
-    <div class="lt-money"><span>$</span><input id="wage" inputmode="decimal" placeholder="25" autocomplete="off"></div></div>
+    <div class="lt-money"><span>$</span><input id="wage" inputmode="decimal" value="25" autocomplete="off"></div>
+    <p class="small">$25 is filled in. Change it if your crew makes more or less.</p></div>
 
   <div class="lt-q"><label class="f">Payroll taxes and workers’ comp on top of that</label>
     <div class="lt-row" data-k="burden"><button class="ch" data-v="0.15">about 15%</button><button class="ch" data-v="0.2">about 20%</button><button class="ch" data-v="0.25">about 25%</button><button class="ch" data-v="0.3">30% or more</button></div>
@@ -175,6 +177,8 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 
   <div class="lt-q"><label class="f">How often does a truck run that late?</label>
     <div class="lt-row" data-k="often"><button class="ch" data-v="1">About once a month</button><button class="ch" data-v="2">Twice a month</button><button class="ch" data-v="4">About every week</button></div></div>
+
+  <div class="lt-show"><button class="go" id="show" type="button">Show my cost</button><p class="lt-miss" id="miss" aria-live="polite"></p></div>
 
   <div class="lt-out" id="out" aria-live="polite"></div>
 </section>
@@ -188,12 +192,16 @@ ul.les{padding-left:20px}ul.les li{margin:8px 0}
 const SEASON_MONTHS = 8;
 const s = {crew: null, burden: 0.2, late: null, often: null};
 const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
-const wageEl = document.getElementById('wage'), out = document.getElementById('out');
+const wageEl = document.getElementById('wage'), out = document.getElementById('out'), miss = document.getElementById('miss');
+let shown = false;     // the answer appears once they press "Show my cost" (Jenn, 2026-12-08), then follows every change
 function mark(){ document.querySelectorAll('.lt-row').forEach(r => r.querySelectorAll('.ch').forEach(b => b.classList.toggle('sel', String(s[r.dataset.k]) === b.dataset.v))); }
 function draw(){
   mark();
   const wage = parseFloat(String(wageEl.value).replace(/[^0-9.]/g, ''));
-  if(!s.crew || !(wage > 0) || !s.late){ out.innerHTML = ''; return; }
+  const missing = [!s.crew && 'the crew size', !(wage > 0) && 'their pay per hour', !s.late && 'how late the truck was'].filter(Boolean);
+  const list = missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1] : missing[0];
+  if(shown) miss.textContent = missing.length ? 'First pick ' + list + '.' : '';
+  if(!shown || missing.length){ out.innerHTML = ''; return; }
   const perHour = s.crew * wage * (1 + s.burden), wait = perHour * s.late;
   const season = s.often ? wait * s.often * SEASON_MONTHS : null;
   out.innerHTML = `<div class="hero">
@@ -210,6 +218,7 @@ function draw(){
 }
 document.addEventListener('click', e => { const b = e.target.closest('.lt-row .ch'); if(!b) return; const k = b.closest('.lt-row').dataset.k; s[k] = parseFloat(b.dataset.v); draw(); });
 wageEl.addEventListener('input', draw);
+document.getElementById('show').addEventListener('click', () => { shown = true; draw(); if(out.innerHTML) out.scrollIntoView({behavior: 'smooth', block: 'start'}); });
 draw();
 }
 </script>

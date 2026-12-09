@@ -71,6 +71,8 @@ late = pages["late-truck.html"]
 check("fetch(" not in late and "localStorage" not in late, "late-truck.html: nothing sent or kept, the numbers stay on the page")
 check("s.crew * wage * (1 + s.burden)" in late and "SEASON_MONTHS = 8" in late, "late-truck.html: crew x pay x (1 + taxes and comp), 8-month season")
 check('href="/check"' in late and 'href="/tools"' in late, "late-truck.html: points to the free check and the tools list")
+check('id="show"' in late and "Show my cost" in late, "late-truck.html: a Show my cost button (Jenn: no submit button before)")
+check('id="wage" inputmode="decimal" value="25"' in late, "late-truck.html: pay starts filled in at $25, not an empty box with a hint")
 for name in ("tools.html", "late-truck.html"):
     check('<script src="/t.js"></script>' in pages[name] and '<script src="/config.js"></script>' in pages[name], f"{name}: usage counts")
     check('<link rel="canonical"' in pages[name] and 'og:image" content="https://theconcretecfo.com/og.png"' in pages[name], f"{name}: canonical and share image tags")
