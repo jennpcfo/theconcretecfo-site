@@ -33,7 +33,7 @@ def without_comments(html):
     return re.sub(r"<!--.*?-->", "", html, flags=re.S)
 
 
-pages = {name: read(name) for name in ("index.html", "check.html", "privacy.html", "tools.html", "late-truck.html")}
+pages = {name: read(name) for name in ("index.html", "check.html", "privacy.html", "tools.html", "late-truck.html", "groundwork.html")}
 
 for name, html in pages.items():
     check("fonts.googleapis" not in html and "gstatic" not in html, f"{name}: no Google Fonts")
@@ -41,7 +41,7 @@ for name, html in pages.items():
     check(re.search(r'src="https?://', html) is None, f"{name}: no scripts or images from other sites")
     # Every local file the page points to exists.
     for ref in re.findall(r'(?:href|src)="(/[^"?#]*)"', html):
-        if ref in ("/", "/check", "/privacy", "/tools", "/late-truck"):
+        if ref in ("/", "/check", "/privacy", "/tools", "/late-truck", "/groundwork"):
             continue
         check(os.path.exists(os.path.join(SITE, ref.lstrip("/"))), f"{name}: {ref} exists")
 
@@ -71,9 +71,14 @@ late = pages["late-truck.html"]
 check("fetch(" not in late and "localStorage" not in late, "late-truck.html: nothing sent or kept, the numbers stay on the page")
 check("s.crew * wage * (1 + s.burden)" in late and "SEASON_MONTHS = 8" in late, "late-truck.html: crew x pay x (1 + taxes and comp), 8-month season")
 check('href="/check"' in late and 'href="/tools"' in late, "late-truck.html: points to the free check and the tools list")
+gw = pages["groundwork.html"]
+check("12 months of bank and credit card statements" in gw and "calendar.app.google" in gw, "groundwork.html: what to send, and the booking link")
+check("$2,000" not in gw and "1,500" not in gw, "groundwork.html: no price on the site (covered on the call)")
+for name in ("index.html", "tools.html", "late-truck.html"):
+    check('href="/groundwork"' in pages[name], f"{name}: links to the Groundwork page")
 check('id="show"' in late and "Show my cost" in late, "late-truck.html: a Show my cost button (Jenn: no submit button before)")
 check('id="wage" inputmode="decimal" value="25"' in late, "late-truck.html: pay starts filled in at $25, not an empty box with a hint")
-for name in ("tools.html", "late-truck.html"):
+for name in ("tools.html", "late-truck.html", "groundwork.html"):
     check('<script src="/t.js"></script>' in pages[name] and '<script src="/config.js"></script>' in pages[name], f"{name}: usage counts")
     check('<link rel="canonical"' in pages[name] and 'og:image" content="https://theconcretecfo.com/og.png"' in pages[name], f"{name}: canonical and share image tags")
 OC = "https://pourprofitcfo.com/overhead-check/"
