@@ -87,9 +87,9 @@ check("one or two crews" in index and OC in index and 'href="https://pourprofitc
 check("r.crews >= 3" in pages["check.html"] and OC in pages["check.html"] and "outgrown Groundwork" in pages["check.html"],
       "check.html: three or more crews are pointed to the Overhead Check")
 check(index.count('href="/check"') == 4, "index.html: four Find my number links to /check (hero, under the video, steps, footer)")
-check('<source src="/video/get-out-of-bed-cost-v1.mp4" type="video/mp4">' in index and 'kind="captions"' in index,
+check('<source src="/video/get-out-of-bed-cost-v2.mp4" type="video/mp4">' in index and 'kind="captions"' in index,
       "index.html: the video, with captions")
-for f in ("get-out-of-bed-cost-v1.mp4", "get-out-of-bed-cost-v1.vtt", "get-out-of-bed-cost-poster-v1.jpg"):
+for f in ("get-out-of-bed-cost-v2.mp4", "get-out-of-bed-cost-v2.vtt", "get-out-of-bed-cost-poster-v2.jpg"):
     check(os.path.exists(os.path.join(SITE, "video", f)), f"site/video/{f} exists")
 check(BOOK in index and index.count(BOOK) == 3, "index.html: three booking links")
 
