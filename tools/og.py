@@ -24,15 +24,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 FONT = os.path.join(ROOT, "tools", "fonts", "RedHatDisplay[wght].ttf")
 
-NAVY = "#0b1f4b"
-AMBER = "#ffb547"
-WHITE = "#ffffff"
-SOFT = "#c9d2ea"  # the header's "by Pour Profit CFO Group" colour
-LINE = "#23356a"  # divider colour from the landing page's Groundwork card
+# Pour Profit's look (Jenn, 2026-12-09): charcoal and gold, Big Shoulders Display for the share image's words.
+NAVY = "#111313"   # was navy; the name is kept so the icon code reads the same
+AMBER = "#ffd35f"  # bright gold
+GOLD = "#e0a51e"
+WHITE = "#f1f1ec"
+SOFT = "#b9bbb5"
+LINE = "#353938"
+DISPLAY = os.path.join(SITE, "fonts", "big-shoulders-display-1.woff2")
+MONO = os.path.join(SITE, "fonts", "ibm-plex-mono-2.woff2")
+EMBLEM = os.path.join(SITE, "emblem-128.png")
 
 HEADLINE = "What does it cost you just to get out of bed?"
 BRAND = "The Concrete CFO"
-BYLINE = "by Pour Profit CFO Group"
+BYLINE = "FROM POUR PROFIT CFO GROUP"
 EYEBROW = "For concrete contractors"
 DOMAIN = "theconcretecfo.com"
 MARK = "CFO"
@@ -57,35 +62,49 @@ def wrap(draw, text, f, width):
     return lines
 
 
+def disp(size, weight=900):
+    f = ImageFont.truetype(DISPLAY, size)
+    try: f.set_variation_by_axes([weight])
+    except Exception: pass
+    return f
+
+
 def share_image():
     W, H, PAD = 1200, 630, 72
-    img = Image.new("RGB", (W, H), NAVY)
+    img = Image.new("RGB", (W, H), "#080909")
+    d = ImageDraw.Draw(img)
+    # a soft gold glow from the top, as on pourprofitcfo.com
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse((W * 0.15, -H * 0.9, W * 0.85, H * 0.55), fill=40)
+    from PIL import ImageFilter
+    img.paste(Image.new("RGB", (W, H), "#ffd35f"), (0, 0), glow.filter(ImageFilter.GaussianBlur(120)))
     d = ImageDraw.Draw(img)
 
-    # Brand, top left, as in the site header.
-    d.text((PAD, 56), BRAND, font=font(40, 900), fill=WHITE)
-    d.text((PAD, 104), BYLINE, font=font(24, 500), fill=SOFT)
+    # Wordmark, top left, as in the site header: emblem, THE CONCRETE CFO, FROM POUR PROFIT CFO GROUP.
+    em = Image.open(EMBLEM).convert("RGBA").resize((76, 76), Image.LANCZOS)
+    img.paste(em, (PAD, 46), em)
+    d.text((PAD + 92, 50), BRAND.upper(), font=disp(46), fill=WHITE)
+    d.text((PAD + 94, 102), BYLINE, font=ImageFont.truetype(MONO, 17), fill=AMBER)
 
-    # Amber accent bar, then the eyebrow and the hero headline.
-    d.rectangle((PAD, 186, PAD + 72, 192), fill=AMBER)
-    d.text((PAD, 210), EYEBROW, font=font(30, 700), fill=AMBER)
-
-    size = 84
+    # Gold accent bar, then the eyebrow and the headline, in capitals like the site's headings.
+    d.rectangle((PAD, 172, PAD + 72, 178), fill=GOLD)
+    d.text((PAD, 196), EYEBROW.upper(), font=ImageFont.truetype(MONO, 22), fill=AMBER)
+    size = 104
     while True:
-        hf = font(size, 900)
-        lines = wrap(d, HEADLINE, hf, W - 2 * PAD)
-        if len(lines) <= 3 or size <= 56:
+        hf = disp(size)
+        lines = wrap(d, HEADLINE.upper(), hf, W - 2 * PAD)
+        if len(lines) <= 3 or size <= 64:
             break
         size -= 2
-    y = 262
+    y = 246
     for line in lines:
         d.text((PAD, y), line, font=hf, fill=WHITE)
-        y += int(size * 1.06)
+        y += int(size * 0.98)
 
     # Domain, bottom right, above a thin rule.
     d.line((PAD, H - 78, W - PAD, H - 78), fill=LINE, width=2)
-    df = font(26, 700)
-    d.text((W - PAD - d.textlength(DOMAIN, font=df), H - 62), DOMAIN, font=df, fill=SOFT)
+    df = ImageFont.truetype(MONO, 22)
+    d.text((W - PAD - d.textlength(DOMAIN, font=df), H - 60), DOMAIN, font=df, fill=SOFT)
 
     img.save(os.path.join(SITE, "og.png"), optimize=True)
 
