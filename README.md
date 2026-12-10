@@ -6,7 +6,7 @@ Plus). A landing page and the free Get Out of Bed Cost check for concrete contra
 - `handoff/`: the approved prototypes and the build spec, kept as the record of what the owner
   approved. `handoff/reference/` is a phase-2 tool: it is not deployed.
 - `site/`: the website itself, plain HTML and its files. `/` is the landing page, `/check` the
-  free check, `/privacy` the privacy policy (approved 2026-12-04; the Meta Pixel is on), `/tools` the list of
+  free check, `/privacy` the privacy policy (approved 2026-12-04, rewritten from the 2026-12-10 legal research; the Meta Pixel is on, and every page that runs it links to `/privacy` in its footer), `/tools` the list of
   free calculators (linked from the home page header), `/late-truck` the Late Truck Cost calculator.
 - `site/config.js`: the one setting to turn on the Meta (Facebook) Pixel. Empty today, so nothing
   loads from Facebook. Turn it on only after the privacy page is approved.

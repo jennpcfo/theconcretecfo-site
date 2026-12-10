@@ -172,6 +172,12 @@ h1{line-height:1}
 <body>
 <header class="top"><div class="in"><a class="brand" href="/"><img src="/emblem-128.png" alt="" width="34" height="34">The Concrete CFO</a><div class="prog" aria-hidden="true"><i id="bar"></i></div><a class="home" href="/">Home</a></div></header>
 <main id="app"><h1>Loading…</h1></main>
+<footer style="padding: 28px 5vw; font-size: 14px; color: #b9bbb5">
+<div style="max-width: 600px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+<span>The Concrete CFO, by <a href="https://pourprofitcfo.com/" style="color: inherit">Pour Profit CFO Group</a></span>
+<span>Estimates for planning only. Not tax or legal advice. · <a href="/privacy">Privacy, cookies and ad choices</a></span>
+</div>
+</footer>
 <script src="/config.js"></script>
 <script src="/t.js"></script>
 <script>
@@ -258,10 +264,10 @@ const STEPS = [
  /* LEAD CAPTURE: the coding agent wires this to the backend (see SPEC.md). Name + email required, phone and business optional. */
  {t:'Where should we send your results?', sub:'We’ll show your number on the next screen and email you a copy.',
    body:()=>txt('name','First name','text','given-name') + txt('email','Email','email','email')
-     + txt('phone','Phone (optional)','tel','tel','Only if you’d like a quick call about your results.')
+     + txt('phone','Phone (optional)','tel','tel','Used only for a call you book yourself. We never call or text you first.')
      + txt('biz','Business name (optional)','text','organization')
      + `<div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>`
-     + `<p class="small" style="margin-top:16px">We’ll email your results and occasional tips for concrete contractors. Unsubscribe anytime. We never sell your information.</p>`,
+     + `<p class="small" style="margin-top:16px">We’ll email your results and occasional tips for concrete contractors. Unsubscribe anytime. We never sell your information. <a href="/privacy">Privacy</a></p>`,
    ok:()=>String(s.name).trim().length > 0 && okEmail()},
 ];
 
