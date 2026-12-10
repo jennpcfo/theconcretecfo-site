@@ -2,7 +2,8 @@
 
 What it checks: no request to Google or Facebook unless the pixel is turned on, the booking links
 open in a new tab, no bracketed placeholders show on the landing page, the privacy page is final
-(no draft banner or brackets, dated), the Meta Pixel is on without automatic scanning, the share image is 1200x630, and every file the pages
+(no draft banner or brackets, an effective date, Do Not Track, the pixel and its opt-out), every pixel page links to it,
+no page promises a call we would start or uses accountant, auditor, CPA or financial advisor wording, the Meta Pixel is on without automatic scanning, the share image is 1200x630, and every file the pages
 point to exists.
 """
 
@@ -60,7 +61,17 @@ for name in ("index.html", "check.html"):
 
 index = pages["index.html"]
 check(re.search(r"\[[A-Z][A-Z ]+\]", without_comments(index)) is None, "index.html: no bracketed placeholders showing")
-check('<a href="/privacy">Privacy</a>' in index, "index.html: footer links to /privacy")
+# Meta's Business Tools Terms: a notice on every page that runs the pixel, linking to the privacy page (2026-12-10).
+for name in ("index.html", "check.html", "tools.html", "late-truck.html", "groundwork.html"):
+    check('<a href="/privacy">Privacy, cookies and ad choices</a>' in pages[name] and "<footer" in pages[name],
+          f"{name}: footer links to /privacy (pixel notice)")
+# Leads book their own call: no page promises a call or text we would start (Jenn, 2026-12-10).
+check("quick call about your results" not in pages["check.html"] and "We never call or text you first" in pages["check.html"],
+      "check.html: the phone field promises only a call the lead books")
+for name, html in pages.items():
+    text = re.sub(r"<[^>]+>", " ", without_comments(html))
+    check(re.search(r"\b(accountants?|auditors?|CPA|financial advis[eo]r)\b", text, re.I) is None,
+          f"{name}: no accountant, auditor, CPA or financial advisor wording")
 check('<a class="home" href="/">Home</a>' in pages["check.html"], "check.html: a Home link back to the landing page")
 # Free tools (2026-12-08): a header link on the home page, a page listing every calculator, and the Late Truck Cost.
 check('<a href="/tools"' in index, "index.html: Free tools link in the header")
@@ -101,8 +112,12 @@ check("keepalive: true" in check_html and "'/api/lead'" in check_html, "check.ht
 check("localStorage.getItem('gob')" in check_html, "check.html: still saves progress under 'gob'")
 
 privacy = pages["privacy.html"]
-check("DRAFT" not in privacy and "[" not in without_comments(privacy).split("<main")[1], "privacy.html: final (approved 2026-12-04): no draft banner, no brackets")
-check("noindex" not in privacy and "Last updated: December 4, 2026" in privacy, "privacy.html: indexable, dated")
+check("DRAFT" not in privacy and "[" not in without_comments(privacy).split("<main")[1], "privacy.html: final (2026-12-10 legal research): no draft banner, no brackets")
+check("noindex" not in privacy and "Effective date: December 10, 2026" in privacy, "privacy.html: indexable, with an effective date")
+check("Do Not Track" in privacy and 'href="https://optout.aboutads.info"' in privacy and "Meta Pixel" in privacy,
+      "privacy.html: Do Not Track statement, Meta Pixel disclosure and an ad opt-out link")
+check("We do not call or text you to sell" in privacy and "including a call" not in privacy,
+      "privacy.html: only calls the lead books")
 check("<script" not in privacy, "privacy.html: no scripts")
 
 config = read("config.js")
